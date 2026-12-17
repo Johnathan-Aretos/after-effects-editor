@@ -41,6 +41,12 @@ An AI-powered **Adobe After Effects editing engine** combining:
 | `shortform-punchy` | `1080x1920 @ 30fps` | High-retention Reels / TikTok / Shorts, kinetic pops, bold yellow accent | `snappy` (0.25s, 2f stagger) |
 | `saas-clean` | `1920x1080 @ 60fps` | Clean product launch & UI motion, crisp cards, blue accent | `smooth` (0.55s, 4f stagger) |
 | `editorial-doc` | `1920x1080 @ 24fps` | Restrained YouTube essay / documentary, warm tones, serif headlines | `smooth` (0.75s, 5f stagger) |
+| `recipe-reel-clean` | `1080x1920 @ 29.97fps` | Warm organic recipe reel with music-sync & creation story-arc boundaries | `smooth` (`blur-fade`) |
+| `apple-asmr-editorial` | `1080x1920 @ 29.97fps` | Clean Apple-inspired ASMR craft + restrained educational micro-typography | `smooth` (`apple-word-blur`) |
+| `wellness-editorial-bold-italic` | `1080x1920 @ 29.97fps` | Pure white Montserrat Bold + Medium Italic eye-level lockups (`35–40%` safe zone) | `smooth` (`apple-mask-reveal`) |
+| `viral-craft-hook` | `1080x1920 @ 29.97fps` | High-retention hook, fast/ASMR crunch contrast, kinetic presets | `snappy` (`overshoot-pop`) |
+
+For font selection (Free SIL OFL, Adobe Fonts included with Creative Cloud, and Paid Boutique Foundries), mobile sizing specs, and cross-platform 9:16 safe zones, see [`docs/typography-playbook.md`](docs/typography-playbook.md) and [`styles/typography-catalog.json`](styles/typography-catalog.json).
 
 To bind a specific project to a style with custom brand overrides, copy [`projects/example.project.json`](projects/example.project.json) to `projects/<your-project>.project.json` and pass `--project <your-project>`.
 

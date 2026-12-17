@@ -57,7 +57,7 @@ export async function listStyles(stylesDir = STYLES_DIR) {
   const entries = await readdir(stylesDir);
   const styles = [];
   for (const entry of entries.sort()) {
-    if (!entry.endsWith(".json") || entry === "schema.json") continue;
+    if (!entry.endsWith(".json") || entry === "schema.json" || entry === "typography-catalog.json") continue;
     const fullPath = resolve(stylesDir, entry);
     const raw = await readFile(fullPath, "utf8");
     const parsed = validateStyle(JSON.parse(raw), entry);

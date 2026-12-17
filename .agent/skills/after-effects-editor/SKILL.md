@@ -23,11 +23,11 @@ Use this skill whenever the user asks to edit, style, animate, inspect, or rende
    node bin/ae-edit.mjs doctor
    node bin/ae-edit.mjs state
    ```
-2. **Pick or Inspect an Editing Style Pack**
+2. **Pick or Inspect an Editing Style Pack & Typography Rules**
    - List styles: `node bin/ae-edit.mjs styles`
-   - Inspect a style: `node bin/ae-edit.mjs style-show shortform-punchy`
-   - Or resolve a project-specific binding: `node bin/ae-edit.mjs project-show example`
-   - Always honor the active Style Pack's `palette`, `typography`, `motion`, `pacing`, `captions`, and `lowerThird` tokens so every edit in a project stays cohesive.
+   - Inspect a style: `node bin/ae-edit.mjs style-show wellness-editorial-bold-italic`
+   - Consult `docs/typography-playbook.md` and `styles/typography-catalog.json` before placing text: follow the `1080x1920` cross-platform safe box (`yPct 14%–73%`, eye-level lockup sweet spot `35%–41%`), mobile minimum font sizes (`56–64px` Bold titles, `44–52px` Italic/subtitles), and per-word `pro-text` presets (`apple-word-blur`, `apple-mask-reveal`, `kinetic-word-pop`, `editorial-char-glide`).
+   - Always honor the active Style Pack's `palette`, `typography`, `motion`, `pacing`, `boundaries`, `musicSync`, and `storyArc` tokens so every edit in a project stays cohesive.
 3. **Preview Before Mutating (`dryRun` first)**
    - Recipes default to dry-run; pass `--apply` only after confirming the plan:
      ```bash

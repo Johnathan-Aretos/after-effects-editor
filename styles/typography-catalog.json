@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "description": "Machine-readable typography, pairing, safe-zone, and mobile sizing catalog for after-effects-editor AI agents and Style Packs.",
+  "safeZones": {
+    "vertical_1080x1920": {
+      "width": 1080,
+      "height": 1920,
+      "crossPlatformBox": {
+        "leftPx": 90,
+        "rightPx": 150,
+        "topPx": 250,
+        "bottomPx": 520,
+        "safeYPctRange": [14, 73]
+      },
+      "zones": {
+        "topHook": { "yPct": [15, 20], "notes": "Clean upper zone above subject; check YouTube Shorts search bar." },
+        "eyeLevelSweetSpot": { "yPct": [35, 41], "notes": "Best universal zone for wellness/recipe Bold+Italic lockups — clears all TikTok/Reels/Shorts UI." },
+        "outroAboveSubject": { "yPct": [25, 31], "notes": "Clean CTA zone above pouring glass / hero product." },
+        "lowerThirdSafe": { "yPct": [68, 74], "notes": "Lowest safe zone before Shorts/Reels captions overlap." }
+      }
+    },
+    "widescreen_1920x1080": {
+      "width": 1920,
+      "height": 1080,
+      "safeMarginPct": 8
+    }
+  },
+  "sizeBands": {
+    "vertical_1080x1920": {
+      "heroHookPx": { "min": 54, "recommended": [62, 84], "maxWordsPerLine": 5 },
+      "sectionTitleBoldPx": { "min": 48, "recommended": [56, 64], "maxWordsPerLine": 4 },
+      "subtitleItalicOrBenefitPx": { "min": 38, "recommended": [44, 52], "maxWordsPerLine": 7 },
+      "outroCtaPx": { "min": 48, "recommended": [54, 64], "maxWordsPerLine": 4 },
+      "microKickerPx": { "min": 24, "recommended": [26, 32], "maxWordsPerLine": 3 },
+      "runningCaptionsPx": { "min": 36, "recommended": [42, 54], "maxWordsPerLine": 5 },
+      "lockupVerticalGapPct": 4.4
+    },
+    "widescreen_1920x1080": {
+      "heroTitlePx": { "min": 68, "recommended": [76, 110] },
+      "lowerThirdTitlePx": { "min": 40, "recommended": [44, 58] },
+      "lowerThirdSubtitlePx": { "min": 28, "recommended": [30, 38] }
+    }
+  },
+  "fonts": {
+    "freeOpenSource": [
+      { "family": "Montserrat", "postscript": ["Montserrat-Bold", "Montserrat-MediumItalic", "Montserrat-Black", "Montserrat-Medium"], "license": "SIL OFL", "install": "brew install --cask font-montserrat", "installedLocally": true, "bestFor": ["wellness-lockup", "viral-captions", "shortform"] },
+      { "family": "Asta Sans", "postscript": ["AstaSans-Medium", "AstaSans-SemiBold", "AstaSans-Bold"], "license": "SIL OFL", "install": "brew install --cask font-asta-sans", "installedLocally": true, "bestFor": ["apple-asmr", "editorial-clean", "educational"] },
+      { "family": "Plus Jakarta Sans", "postscript": ["PlusJakartaSans-Bold", "PlusJakartaSans-Italic", "PlusJakartaSans-Medium"], "license": "SIL OFL", "install": "brew install --cask font-plus-jakarta-sans", "installedLocally": true, "bestFor": ["saas-clean", "wellness", "modern-ui"] },
+      { "family": "Inter", "postscript": ["Inter-Regular", "Inter-Medium", "Inter-SemiBold", "Inter-Bold"], "license": "SIL OFL", "install": "brew install --cask font-inter", "installedLocally": true, "bestFor": ["apple-asmr", "saas-ui", "micro-kickers"] },
+      { "family": "DM Sans", "postscript": ["DMSans-Regular", "DMSans-Medium", "DMSans-Bold"], "license": "SIL OFL", "install": "brew install --cask font-dm-sans", "installedLocally": true, "bestFor": ["recipe-minimal", "clean-labels"] },
+      { "family": "Playfair Display", "postscript": ["PlayfairDisplay-Bold", "PlayfairDisplay-Italic"], "license": "SIL OFL", "install": "brew install --cask font-playfair-display", "installedLocally": true, "bestFor": ["luxury-hook", "documentary", "slow-living"] },
+      { "family": "Lora", "postscript": ["Lora-Regular", "Lora-MediumItalic", "Lora-Bold"], "license": "SIL OFL", "install": "brew install --cask font-lora", "installedLocally": true, "bestFor": ["editorial-doc", "youtube-essay"] },
+      { "family": "Bebas Neue", "postscript": ["BebasNeue-Regular"], "license": "SIL OFL", "install": "brew install --cask font-bebas-neue", "installedLocally": true, "bestFor": ["condensed-titles", "cooking-headers"] },
+      { "family": "Anton", "postscript": ["Anton-Regular"], "license": "SIL OFL", "install": "brew install --cask font-anton", "installedLocally": true, "bestFor": ["viral-hooks", "poster-impact"] },
+      { "family": "Caveat", "postscript": ["Caveat-Bold"], "license": "SIL OFL", "install": "brew install --cask font-caveat", "installedLocally": true, "bestFor": ["organic-script-hook", "recipe"] },
+      { "family": "JetBrains Mono", "postscript": ["JetBrainsMono-Medium"], "license": "SIL OFL", "install": "brew install --cask font-jetbrains-mono", "installedLocally": true, "bestFor": ["tech-specs", "timestamps", "code"] },
+      { "family": "Satoshi", "postscript": ["Satoshi-Medium", "Satoshi-Bold", "Satoshi-Black"], "license": "Fontshare Free Commercial", "url": "https://www.fontshare.com/fonts/satoshi", "installedLocally": false, "bestFor": ["boutique-minimal", "tech-commercial", "captions"] },
+      { "family": "Clash Display", "postscript": ["ClashDisplay-Semibold", "ClashDisplay-Bold"], "license": "Fontshare Free Commercial", "url": "https://www.fontshare.com/fonts/clash-display", "installedLocally": false, "bestFor": ["bold-hooks", "fashion", "music"] },
+      { "family": "Outfit", "postscript": ["Outfit-Medium", "Outfit-SemiBold", "Outfit-Bold"], "license": "SIL OFL", "install": "brew install --cask font-outfit", "installedLocally": false, "bestFor": ["wellness", "airy-minimal"] },
+      { "family": "Poppins", "postscript": ["Poppins-SemiBold", "Poppins-Bold", "Poppins-MediumItalic"], "license": "SIL OFL", "install": "brew install --cask font-poppins", "installedLocally": false, "bestFor": ["cooking", "friendly-lifestyle"] }
+    ],
+    "adobeFontsIncludedWithCC": [
+      { "family": "Proxima Nova", "bestFor": ["wellness-lockup", "broadcast-lower-thirds", "clean-captions"] },
+      { "family": "Neue Haas Grotesk", "bestFor": ["apple-clean", "editorial-minimal", "tech"] },
+      { "family": "Futura PT", "bestFor": ["sleek-cooking", "geometric-hooks", "fashion"] },
+      { "family": "Acumin Pro", "bestFor": ["multi-channel-brand-systems", "complex-hierarchy"] },
+      { "family": "FreightDisp Pro", "bestFor": ["luxury-wellness", "editorial-serif-hooks"] },
+      { "family": "Brandon Grotesque", "bestFor": ["warm-lifestyle", "boutique-brands"] },
+      { "family": "IvyPresto Display", "bestFor": ["high-fashion-serif", "luxury-italics"] }
+    ],
+    "paidBoutiqueFoundries": [
+      { "family": "PP Neue Montreal", "foundry": "Pangram Pangram", "url": "https://pangrampangram.com", "bestFor": ["all-around-studio-workhorse", "saas", "modern-reels"] },
+      { "family": "PP Editorial New", "foundry": "Pangram Pangram", "url": "https://pangrampangram.com", "bestFor": ["high-fashion-editorial", "luxury-hooks"] },
+      { "family": "Monument Grotesk / ABC Diatype", "foundry": "Dinamo", "url": "https://abcdinamo.com", "bestFor": ["title-sequences", "swiss-modern", "tech"] },
+      { "family": "Founders Grotesk / Domaine Display", "foundry": "Klim Type Foundry", "url": "https://klim.co.nz", "bestFor": ["cinematic-documentary", "luxury-editorial"] },
+      { "family": "Circular", "foundry": "Lineto", "url": "https://lineto.com", "bestFor": ["premium-consumer-brands", "friendly-geometric"] },
+      { "family": "GT America", "foundry": "Grilli Type", "url": "https://www.grillitype.com", "bestFor": ["studio-motion-packages", "condensed-to-extended-systems"] }
+    ]
+  },
+  "pairings": [
+    {
+      "id": "wellness-bold-italic",
+      "stylePack": "wellness-editorial-bold-italic",
+      "primary": "Montserrat-Bold",
+      "secondary": "Montserrat-MediumItalic",
+      "adobeUpgrade": ["Proxima Nova Bold", "Proxima Nova Medium Italic"],
+      "paidUpgrade": ["PP Neue Montreal Bold", "PP Neue Montreal Medium Italic"],
+      "proTextPreset": "apple-mask-reveal"
+    },
+    {
+      "id": "apple-asmr-clean",
+      "stylePack": "apple-asmr-editorial",
+      "primary": "AstaSans-Medium",
+      "secondary": "Inter-Regular",
+      "adobeUpgrade": ["Neue Haas Grotesk Text Medium", "Neue Haas Grotesk Text Regular"],
+      "paidUpgrade": ["PP Neue Montreal Medium", "PP Neue Montreal Book"],
+      "proTextPreset": "apple-word-blur"
+    },
+    {
+      "id": "viral-high-retention",
+      "stylePack": "viral-craft-hook",
+      "primary": "Montserrat-Black",
+      "secondary": "AstaSans-Bold",
+      "adobeUpgrade": ["Futura PT Heavy", "Proxima Nova Bold"],
+      "paidUpgrade": ["GT America Bold", "PP Neue Montreal SemiBold"],
+      "proTextPreset": "kinetic-word-pop"
+    },
+    {
+      "id": "luxury-editorial-serif",
+      "stylePack": "editorial-doc",
+      "primary": "PlayfairDisplay-Italic",
+      "secondary": "PlusJakartaSans-Medium",
+      "adobeUpgrade": ["FreightDisp Pro Medium Italic", "Acumin Pro Medium"],
+      "paidUpgrade": ["PP Editorial New Italic", "PP Neue Montreal Medium"],
+      "proTextPreset": "editorial-char-glide"
+    }
+  ]
+}

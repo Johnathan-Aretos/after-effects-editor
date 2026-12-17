@@ -148,3 +148,13 @@ test("compileRecipe supports motion-composer and swap-theme for cross-channel sw
   assert.equal(sw.args.style.id, "editorial-doc");
   assert.equal(sw.args.style.typography.headlineFont, "PlayfairDisplay-Bold");
 });
+
+test("typography-catalog.json is valid and includes all 3 font tiers and 9:16 safe zones", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const catalog = JSON.parse(await readFile("styles/typography-catalog.json", "utf8"));
+  assert.ok(catalog.fonts.freeOpenSource.length >= 10);
+  assert.ok(catalog.fonts.adobeFontsIncludedWithCC.length >= 5);
+  assert.ok(catalog.fonts.paidBoutiqueFoundries.length >= 5);
+  assert.equal(catalog.safeZones.vertical_1080x1920.width, 1080);
+  assert.ok(catalog.sizeBands.vertical_1080x1920.subtitleItalicOrBenefitPx.recommended[0] >= 44);
+});

@@ -22,9 +22,9 @@
     "headlineFont": "Montserrat-Bold",
     "bodyFont": "Montserrat-MediumItalic",
     "captionFont": "Montserrat-MediumItalic",
-    "headlineSize": 52,
-    "subtitleSize": 38,
-    "captionSize": 36,
+    "headlineSize": 62,
+    "subtitleSize": 48,
+    "captionSize": 46,
     "tracking": 6,
     "allCapsHeadlines": false
   },
