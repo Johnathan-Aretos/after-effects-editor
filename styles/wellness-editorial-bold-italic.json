@@ -1,0 +1,95 @@
+{
+  "id": "wellness-editorial-bold-italic",
+  "name": "Wellness Editorial (Bold + Italic Lockup)",
+  "version": "1.0.0",
+  "description": "Clean, inviting vertical wellness/recipe style inspired by top-performing juice & food Shorts. Pure white Montserrat Bold + Medium Italic tightly stacked at eye-level (~36-40% from top), soft drop shadow only, zero pills or outlines, paired with subtle per-word cubic-bezier reveals.",
+  "vibe": ["wellness", "editorial", "clean", "inviting", "high-trust"],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97,
+    "safeMarginPct": 9
+  },
+  "palette": {
+    "background": "#121110",
+    "surface": "#1E1C1A",
+    "primary": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "text": "#FFFFFF",
+    "textMuted": "#FFFFFF"
+  },
+  "typography": {
+    "headlineFont": "Montserrat-Bold",
+    "bodyFont": "Montserrat-MediumItalic",
+    "captionFont": "Montserrat-MediumItalic",
+    "headlineSize": 52,
+    "subtitleSize": 38,
+    "captionSize": 36,
+    "tracking": 6,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "apple-mask-reveal",
+    "enterDuration": 0.45,
+    "exitDuration": 0.3,
+    "staggerFrames": 3,
+    "offsetY": 24,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": true,
+    "textRevealUnit": "words"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 2.8,
+    "holdSeconds": 2.6,
+    "transitionFrames": 6,
+    "notes": "Keep text centered at eye-level (36-40% from top) clear of Shorts/Reels UI. Pair upright Bold ingredient names with lowercase Medium Italic benefits."
+  },
+  "captions": {
+    "yPositionPct": 38,
+    "maxWordsPerChunk": 6,
+    "backgroundPill": false,
+    "pillPadding": 12,
+    "pillColor": "#121110",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 0,
+    "paddingX": 20,
+    "paddingY": 12,
+    "cornerRadius": 0,
+    "surfaceOpacity": 0
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  },
+  "boundaries": {
+    "mustPreserve": [
+      "Always pair upright Bold + soft Medium Italic in pure #FFFFFF white with only a subtle dark drop shadow.",
+      "Place lockups cleanly in the upper-middle eye-level safe zone (35-42% from top; 26-31% for outro CTA above the glass).",
+      "Keep every clip 100% action-only (zero setup/fidgeting/swivelling) with natural 1.0x ASMR on hero cuts and pours."
+    ],
+    "neverDo": [
+      "Never add colored accent words, neon strokes, background pill boxes, or bouncy cartoon pop-ins.",
+      "Never place text in the bottom 25% where YouTube Shorts / Reels captions and buttons overlap."
+    ],
+    "speedLimits": {
+      "minSpeedX": 0.9,
+      "maxSpeedX": 12.0,
+      "prepTargetSpeedX": [3.0, 6.5],
+      "heroMaxSpeedX": 3.0
+    },
+    "framing": {
+      "preserveSourceAspect": true,
+      "maxScaleZoomPct": 105,
+      "respectRotationMetadata": true
+    }
+  }
+}
