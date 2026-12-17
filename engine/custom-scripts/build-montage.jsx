@@ -102,6 +102,11 @@
 
             if (spec.mute !== false && layer.hasAudio) {
                 layer.audioEnabled = false;
+            } else if (layer.hasAudio && spec.audioLevelDb !== undefined) {
+                try {
+                    var clipAudio = layer.property("ADBE Audio Group").property("ADBE Audio Levels");
+                    clipAudio.setValue([spec.audioLevelDb, spec.audioLevelDb]);
+                } catch (eCA) {}
             }
 
             // Fill comp cleanly
@@ -254,11 +259,14 @@
             audioLayer.outPoint = Math.min(duration, audioItem.duration);
             audioLayer.moveToEnd();
             audioLayer.label = 7;
-            // Smooth 1.2s audio fade-out at end
+            // Smooth audio bed level + fade-out at end
             try {
+                var baseDb = args.musicLevelDb !== undefined ? args.musicLevelDb : 0;
+                var fadeSec = args.audioFadeOutSeconds !== undefined ? args.audioFadeOutSeconds : 1.2;
                 var levels = audioLayer.property("ADBE Audio Group").property("ADBE Audio Levels");
-                levels.setValueAtTime(Math.max(0, duration - 1.2), [0, 0]);
-                levels.setValueAtTime(duration, [-36, -36]);
+                levels.setValueAtTime(0, [baseDb, baseDb]);
+                levels.setValueAtTime(Math.max(0, duration - fadeSec), [baseDb, baseDb]);
+                levels.setValueAtTime(duration, [-42, -42]);
             } catch (eAud) {}
             audioAdded = true;
         }

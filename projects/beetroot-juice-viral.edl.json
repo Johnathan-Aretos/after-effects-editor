@@ -1,0 +1,381 @@
+{
+  "compName": "Fresh Beetroot Blend - VIRAL CUT",
+  "width": 1080,
+  "height": 1920,
+  "fps": 29.97,
+  "duration": 44.38,
+  "mediaFolder": "01_BeetrootJuice_Footage",
+  "audioPath": "/Users/johnathanaretos/.gemini/antigravity/brain/7009ead4-7782-4457-b415-acd964353b9d/scratch/beetroot_music.wav",
+  "musicLevelDb": -5,
+  "audioFadeOutSeconds": 1.0,
+  "colorGrade": true,
+  "style": {
+    "id": "viral-craft-hook",
+    "palette": {
+      "background": "#0B0B0E",
+      "surface": "#18181F",
+      "primary": "#FFFFFF",
+      "accent": "#FFE047",
+      "text": "#FFFFFF",
+      "textMuted": "#E5E7EB"
+    },
+    "typography": {
+      "headlineFont": "Montserrat-Black",
+      "bodyFont": "AstaSans-Bold",
+      "headlineSize": 62,
+      "subtitleSize": 32,
+      "tracking": 12
+    },
+    "motion": {
+      "enterDuration": 0.24,
+      "exitDuration": 0.16,
+      "offsetY": 38,
+      "motionBlur": true
+    }
+  },
+  "clips": [
+    {
+      "name": "01_HOOK_CrimsonPour",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180284.MP4",
+      "srcIn": 9.4,
+      "srcOut": 11.83,
+      "compStart": 0.0,
+      "compDuration": 2.43,
+      "mute": false,
+      "audioLevelDb": 0,
+      "scaleZoom": [100, 106]
+    },
+    {
+      "name": "02_Beetroot_Peel_Fast",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180274.MP4",
+      "srcIn": 3.0,
+      "srcOut": 21.0,
+      "compStart": 2.43,
+      "compDuration": 3.27,
+      "mute": true
+    },
+    {
+      "name": "03_ASMR_Beetroot_SnapChop",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180276.MP4",
+      "srcIn": 17.5,
+      "srcOut": 20.98,
+      "compStart": 5.7,
+      "compDuration": 3.48,
+      "mute": false,
+      "audioLevelDb": 0,
+      "scaleZoom": [100, 103]
+    },
+    {
+      "name": "04_Carrot_Peel_Fast",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180277.MP4",
+      "srcIn": 1.5,
+      "srcOut": 13.5,
+      "compStart": 9.18,
+      "compDuration": 2.32,
+      "mute": true
+    },
+    {
+      "name": "05_ASMR_Carrot_Crunch",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180277.MP4",
+      "srcIn": 46.2,
+      "srcOut": 49.0,
+      "compStart": 11.5,
+      "compDuration": 2.8,
+      "mute": false,
+      "audioLevelDb": 0
+    },
+    {
+      "name": "06_ASMR_Apple_Slice",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180278.MP4",
+      "srcIn": 9.8,
+      "srcOut": 13.5,
+      "compStart": 14.3,
+      "compDuration": 3.7,
+      "mute": false,
+      "audioLevelDb": 0,
+      "scaleZoom": [100, 103]
+    },
+    {
+      "name": "07_Cucumber_Peel_Fast",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180279.MP4",
+      "srcIn": 16.0,
+      "srcOut": 27.5,
+      "compStart": 18.0,
+      "compDuration": 2.3,
+      "mute": true
+    },
+    {
+      "name": "08_ASMR_Cucumber_Coins",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180279.MP4",
+      "srcIn": 36.2,
+      "srcOut": 38.9,
+      "compStart": 20.3,
+      "compDuration": 2.7,
+      "mute": false,
+      "audioLevelDb": 0
+    },
+    {
+      "name": "09_ASMR_Ginger_Kick",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180280.MP4",
+      "srcIn": 5.8,
+      "srcOut": 8.63,
+      "compStart": 23.0,
+      "compDuration": 2.83,
+      "mute": false,
+      "audioLevelDb": 0,
+      "scaleZoom": [100, 104]
+    },
+    {
+      "name": "10_Stack_Beetroot",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180281.MP4",
+      "srcIn": 15.0,
+      "srcOut": 23.0,
+      "compStart": 25.83,
+      "compDuration": 1.67,
+      "mute": true
+    },
+    {
+      "name": "11_Stack_Apple",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180281.MP4",
+      "srcIn": 39.0,
+      "srcOut": 47.0,
+      "compStart": 27.5,
+      "compDuration": 1.7,
+      "mute": true
+    },
+    {
+      "name": "12_Stack_Greens",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180281.MP4",
+      "srcIn": 61.0,
+      "srcOut": 73.0,
+      "compStart": 29.2,
+      "compDuration": 2.06,
+      "mute": true
+    },
+    {
+      "name": "13_Press_Build_1",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180282.MP4",
+      "srcIn": 8.0,
+      "srcOut": 34.0,
+      "compStart": 31.26,
+      "compDuration": 2.54,
+      "mute": true
+    },
+    {
+      "name": "14_Press_Build_2",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180282.MP4",
+      "srcIn": 90.0,
+      "srcOut": 118.0,
+      "compStart": 33.8,
+      "compDuration": 2.3,
+      "mute": true,
+      "scaleZoom": [100, 105]
+    },
+    {
+      "name": "15_DROP_CrimsonSpout",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180283.MP4",
+      "srcIn": 5.2,
+      "srcOut": 9.6,
+      "compStart": 36.1,
+      "compDuration": 4.4,
+      "mute": false,
+      "audioLevelDb": 0,
+      "scaleZoom": [100, 107]
+    },
+    {
+      "name": "16_OUTRO_GlassFinish",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180284.MP4",
+      "srcIn": 8.0,
+      "srcOut": 11.88,
+      "compStart": 40.5,
+      "compDuration": 3.88,
+      "mute": false,
+      "audioLevelDb": -1,
+      "scaleZoom": [100, 104],
+      "fadeOut": 0.4
+    }
+  ],
+  "titles": [
+    {
+      "name": "Hook_Kicker",
+      "text": "STOP BUYING STORE JUICE",
+      "role": "label",
+      "font": "Montserrat-Bold",
+      "color": "#FFE047",
+      "startTime": 0.04,
+      "duration": 2.35,
+      "yPct": 14.5,
+      "fontSize": 28
+    },
+    {
+      "name": "Hook_Main",
+      "text": "5 INGREDIENTS.\nPURE LIQUID GOLD.",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "color": "#FFFFFF",
+      "startTime": 0.1,
+      "duration": 2.3,
+      "yPct": 19.5,
+      "fontSize": 56
+    },
+    {
+      "name": "Pop_01_Title",
+      "text": "1 BEETROOT",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "startTime": 2.6,
+      "duration": 3.6,
+      "yPct": 72.5,
+      "fontSize": 54
+    },
+    {
+      "name": "Pop_01_Benefit",
+      "text": "STAMINA + BLOOD FLOW",
+      "role": "label",
+      "font": "AstaSans-Bold",
+      "color": "#FFE047",
+      "startTime": 2.75,
+      "duration": 3.45,
+      "yPct": 76.5,
+      "fontSize": 28
+    },
+    {
+      "name": "Slide_02_Title",
+      "text": "1 CARROT",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "startTime": 9.3,
+      "duration": 3.4,
+      "yPct": 72.5,
+      "fontSize": 54
+    },
+    {
+      "name": "Slide_02_Benefit",
+      "text": "NATURAL SWEETNESS",
+      "role": "label",
+      "font": "AstaSans-Bold",
+      "color": "#FFE047",
+      "startTime": 9.45,
+      "duration": 3.25,
+      "yPct": 76.5,
+      "fontSize": 28
+    },
+    {
+      "name": "Pop_03_Title",
+      "text": "1 APPLE",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "startTime": 14.45,
+      "duration": 3.1,
+      "yPct": 72.5,
+      "fontSize": 54
+    },
+    {
+      "name": "Pop_03_Benefit",
+      "text": "CRISP BALANCE",
+      "role": "label",
+      "font": "AstaSans-Bold",
+      "color": "#FFE047",
+      "startTime": 14.6,
+      "duration": 2.95,
+      "yPct": 76.5,
+      "fontSize": 28
+    },
+    {
+      "name": "Slide_04_Title",
+      "text": "1 CUCUMBER",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "startTime": 18.15,
+      "duration": 3.4,
+      "yPct": 72.5,
+      "fontSize": 54
+    },
+    {
+      "name": "Slide_04_Benefit",
+      "text": "96% HYDRATION",
+      "role": "label",
+      "font": "AstaSans-Bold",
+      "color": "#FFE047",
+      "startTime": 18.3,
+      "duration": 3.25,
+      "yPct": 76.5,
+      "fontSize": 28
+    },
+    {
+      "name": "Pop_05_Title",
+      "text": "FRESH GINGER",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "startTime": 23.1,
+      "duration": 2.55,
+      "yPct": 72.5,
+      "fontSize": 54
+    },
+    {
+      "name": "Pop_05_Benefit",
+      "text": "THE KICK.",
+      "role": "label",
+      "font": "AstaSans-Bold",
+      "color": "#FFE047",
+      "startTime": 23.25,
+      "duration": 2.4,
+      "yPct": 76.5,
+      "fontSize": 28
+    },
+    {
+      "name": "Tension_01",
+      "text": "COLD-PRESSED.",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "startTime": 26.0,
+      "duration": 2.1,
+      "yPct": 50.0,
+      "fontSize": 60
+    },
+    {
+      "name": "Tension_02",
+      "text": "ZERO ADDED SUGAR.",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "color": "#FFE047",
+      "startTime": 28.4,
+      "duration": 2.3,
+      "yPct": 50.0,
+      "fontSize": 54
+    },
+    {
+      "name": "Tension_03",
+      "text": "WAIT FOR THIS COLOUR...",
+      "role": "headline",
+      "font": "Montserrat-Black",
+      "color": "#FFFFFF",
+      "startTime": 31.6,
+      "duration": 3.8,
+      "yPct": 50.0,
+      "fontSize": 52
+    },
+    {
+      "name": "Outro_CTA",
+      "text": "SAVE THIS RECIPE",
+      "role": "label",
+      "font": "Montserrat-Bold",
+      "color": "#FFE047",
+      "startTime": 40.8,
+      "duration": 3.3,
+      "yPct": 15.0,
+      "fontSize": 30
+    },
+    {
+      "name": "Outro_List",
+      "text": "BEET · CARROT · APPLE\nCUCUMBER · GINGER",
+      "role": "headline",
+      "font": "AstaSans-Bold",
+      "color": "#FFFFFF",
+      "startTime": 40.95,
+      "duration": 3.15,
+      "yPct": 20.0,
+      "fontSize": 42
+    }
+  ]
+}

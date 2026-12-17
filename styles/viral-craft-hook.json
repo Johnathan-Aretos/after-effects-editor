@@ -1,0 +1,107 @@
+{
+  "id": "viral-craft-hook",
+  "name": "Viral Craft & High-Retention Hook",
+  "version": "1.0.0",
+  "description": "High-retention vertical editing style blending fast-prep / 1.0x ASMR crunch contrast, curiosity-gap opening hook, benefit-driven micro-callouts, pre-drop tension text, and a save-worthy recipe card outro.",
+  "vibe": ["viral", "high-retention", "punchy", "tactile", "dynamic"],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97,
+    "safeMarginPct": 9
+  },
+  "palette": {
+    "background": "#0B0B0E",
+    "surface": "#18181F",
+    "primary": "#FFFFFF",
+    "accent": "#FFE047",
+    "text": "#FFFFFF",
+    "textMuted": "#E5E7EB"
+  },
+  "typography": {
+    "headlineFont": "Montserrat-Black",
+    "bodyFont": "AstaSans-Bold",
+    "captionFont": "Montserrat-Bold",
+    "headlineSize": 66,
+    "subtitleSize": 34,
+    "captionSize": 30,
+    "tracking": 10,
+    "allCapsHeadlines": true
+  },
+  "motion": {
+    "defaultEase": "snappy",
+    "defaultPreset": "overshoot-pop",
+    "enterDuration": 0.24,
+    "exitDuration": 0.16,
+    "staggerFrames": 2,
+    "offsetY": 38,
+    "offsetX": 0,
+    "overshoot": true,
+    "motionBlur": true,
+    "textRevealUnit": "words"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 2.0,
+    "holdSeconds": 1.8,
+    "transitionFrames": 5,
+    "notes": "Alternate brisk 4x-6x prep with 1.0x real-time ASMR crunch cuts. Plant a curiosity hook in the first 2.4s, a retention hook before the music drop, and a save-trigger recipe summary at the end."
+  },
+  "captions": {
+    "yPositionPct": 72,
+    "maxWordsPerChunk": 4,
+    "backgroundPill": false,
+    "pillPadding": 16,
+    "pillColor": "#0B0B0E",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 112
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 8,
+    "paddingX": 24,
+    "paddingY": 14,
+    "cornerRadius": 12,
+    "surfaceOpacity": 0
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  },
+  "boundaries": {
+    "mustPreserve": [
+      "Hook within the first 0.2s with an unmistakable visual payoff + curiosity/benefit line.",
+      "Preserve crisp 1.0x ASMR knife-chop and pour sounds on hero tactile moments.",
+      "Keep every text callout scannable in under 1 second (2-5 words max).",
+      "Pay off the music drop with an uncluttered crimson pour shot."
+    ],
+    "neverDo": [
+      "Never open with a slow fade-in or empty cutting board.",
+      "Never leave dead air or single static shots longer than 4.5s.",
+      "Never bury the food/juice under giant opaque caption blocks."
+    ],
+    "speedLimits": {
+      "minSpeedX": 0.9,
+      "maxSpeedX": 14.0,
+      "prepTargetSpeedX": [3.0, 7.0],
+      "heroMaxSpeedX": 2.5
+    },
+    "framing": {
+      "preserveSourceAspect": true,
+      "maxScaleZoomPct": 108,
+      "respectRotationMetadata": true
+    }
+  },
+  "musicSync": {
+    "mode": "hybrid",
+    "cutOn": ["downbeats", "percussive-claps", "drop-impact"],
+    "audioRules": {
+      "muteRawCameraAudio": false,
+      "asmrClipLevelDb": 0,
+      "musicBedLevelDb": -5,
+      "endFadeOutSeconds": 1.0
+    }
+  }
+}

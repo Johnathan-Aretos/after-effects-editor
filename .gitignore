@@ -4,3 +4,4 @@ node_modules/
 *.aep
 *.prproj
 projects/*-premiere*.xml
+.ae-index/

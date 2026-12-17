@@ -15,6 +15,7 @@ import {
 import { RECIPES, compileRecipe } from "../engine/recipe-compiler.mjs";
 import { exportPremiereXmlFromFile } from "../engine/premiere-xml.mjs";
 import { callPremiereTool } from "../engine/premiere-bridge.mjs";
+import { indexVideoClip } from "../engine/media-indexer.mjs";
 
 async function parseJsonArg(raw) {
   if (!raw) return {};
@@ -65,6 +66,8 @@ Usage:
   ae-edit premiere-doctor                           Verify live Premiere Pro CEP bridge connection
   ae-edit premiere-call <toolName> ['{...}']        Call any premiere-pro-mcp tool live against Premiere Pro
   ae-edit lint-edl <edl.json> --style <id>          Validate an EDL against a Style Pack's boundaries & music-sync rules
+  ae-edit index-clip <video.mp4> [outDir]           Build a dense 2-second visual contact sheet + timestamp map before cutting
+  ae-edit review-notes [compName]                   Read all AE Timeline/Layer Markers (editor comments) + active source timecodes
 `);
 }
 
@@ -225,6 +228,22 @@ async function main() {
       const report = validateEdlAgainstStyle(edl, style);
       console.log(JSON.stringify(report, null, 2));
       if (!report.ok) process.exitCode = 1;
+      return;
+    }
+
+    case "index-clip": {
+      const [videoPath, outDir = ".ae-index"] = rest;
+      if (!videoPath) throw new Error("Usage: ae-edit index-clip <video.mp4> [outDir]");
+      const res = await indexVideoClip(videoPath, outDir);
+      console.log(JSON.stringify({ ok: true, ...res }, null, 2));
+      return;
+    }
+
+    case "review-notes": {
+      const compName = rest[0];
+      const res = await runAeScript("read-review-markers", compName ? { compName } : {});
+      console.log(JSON.stringify(res.data ?? res, null, 2));
+      if (!res.ok) process.exitCode = res.exitCode;
       return;
     }
 

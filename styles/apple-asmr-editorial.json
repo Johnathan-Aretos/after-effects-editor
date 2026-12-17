@@ -1,0 +1,136 @@
+{
+  "id": "apple-asmr-editorial",
+  "name": "Apple Clean ASMR & Educational",
+  "version": "1.0.0",
+  "description": "Ultra-clean, Apple-inspired minimalist craft & educational style. Real tactile ASMR kitchen/process audio blended softly over a gentle ambient music bed, paired with restrained, bite-sized educational micro-typography.",
+  "vibe": ["apple-clean", "asmr", "calm", "educational", "minimalist"],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97,
+    "safeMarginPct": 9
+  },
+  "palette": {
+    "background": "#111112",
+    "surface": "#1D1D1F",
+    "primary": "#F5F5F7",
+    "accent": "#BF485E",
+    "text": "#F5F5F7",
+    "textMuted": "#D2D2D7"
+  },
+  "typography": {
+    "headlineFont": "AstaSans-Medium",
+    "bodyFont": "Inter-Regular",
+    "captionFont": "Inter-Medium",
+    "headlineSize": 48,
+    "subtitleSize": 31,
+    "captionSize": 24,
+    "tracking": 14,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "blur-fade",
+    "enterDuration": 0.45,
+    "exitDuration": 0.35,
+    "staggerFrames": 4,
+    "offsetY": 16,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": true,
+    "textRevealUnit": "lines"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 3.5,
+    "holdSeconds": 3.0,
+    "transitionFrames": 8,
+    "notes": "Smooth, unhurried rhythm. Let tactile ASMR moments (knife cuts, peeling, pouring) breathe naturally instead of hyper-speeding every clip."
+  },
+  "captions": {
+    "yPositionPct": 78,
+    "maxWordsPerChunk": 8,
+    "backgroundPill": false,
+    "pillPadding": 12,
+    "pillColor": "#1D1D1F",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 3,
+    "paddingX": 20,
+    "paddingY": 12,
+    "cornerRadius": 10,
+    "surfaceOpacity": 0
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  },
+  "boundaries": {
+    "mustPreserve": [
+      "Keep real tactile ASMR audio (chopping, peeling, pouring) audible and clean — never mute natural craft foley on real-time or lightly-sped shots.",
+      "Keep text restrained and airy (24-48px max) so the visuals remain the star while every line teaches something genuinely interesting.",
+      "Maintain calm, effortless transitions (soft blur-fade / gentle 16px drift) — zero jarring pops or bouncy gimmicks.",
+      "Leave pure visual breathing room on the climax pour with zero text clutter."
+    ],
+    "neverDo": [
+      "Never use oversized bold Reels captions, neon strokes, pill boxes, or whip/glitch transitions.",
+      "Never drown out natural ASMR audio with loud music (keep music bed around -14dB to -16dB).",
+      "Never rush hero craft shots faster than 1.5x–3x; keep audio-active ASMR shots at natural 1.0x speed so pitch stays authentic."
+    ],
+    "speedLimits": {
+      "minSpeedX": 0.9,
+      "maxSpeedX": 12.0,
+      "prepTargetSpeedX": [1.0, 4.5],
+      "heroMaxSpeedX": 2.0
+    },
+    "framing": {
+      "preserveSourceAspect": true,
+      "maxScaleZoomPct": 104,
+      "respectRotationMetadata": true
+    }
+  },
+  "musicSync": {
+    "mode": "hybrid",
+    "cutOn": ["natural-action-completions", "gentle-downbeats", "section-changes"],
+    "audioRules": {
+      "muteRawCameraAudio": false,
+      "asmrClipLevelDb": -3,
+      "musicBedLevelDb": -15,
+      "endFadeOutSeconds": 1.6
+    }
+  },
+  "storyArc": {
+    "type": "asmr-educational-craft",
+    "beats": [
+      {
+        "id": "calm_hook",
+        "required": true,
+        "visualProof": "Real-time pouring sound & crimson glass shot",
+        "titleRule": "Clean 48px title + 26px understated subtitle"
+      },
+      {
+        "id": "ingredient_micro_lessons",
+        "required": true,
+        "visualProof": "Tactile peeling & knife chops with natural ASMR audio on key cuts",
+        "titleRule": "Small 22px tracked kicker (01 BEETROOT) + 31px one-line nutritional/flavor insight"
+      },
+      {
+        "id": "method_insight",
+        "required": true,
+        "visualProof": "Stacking produce into cold-press chamber & slow extraction",
+        "titleRule": "Brief insight explaining why cold-pressing preserves enzymes & color"
+      },
+      {
+        "id": "silent_payoff_pour",
+        "required": true,
+        "visualProof": "Pure ASMR pour into pitcher & ribbed glass",
+        "titleRule": "Zero text during peak pour, then quiet closing line"
+      }
+    ]
+  }
+}

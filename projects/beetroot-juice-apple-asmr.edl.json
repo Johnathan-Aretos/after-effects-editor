@@ -1,0 +1,365 @@
+{
+  "compName": "Fresh Beetroot Blend - Apple ASMR",
+  "width": 1080,
+  "height": 1920,
+  "fps": 29.97,
+  "duration": 44.38,
+  "mediaFolder": "01_BeetrootJuice_Footage",
+  "audioPath": "/Users/johnathanaretos/.gemini/antigravity/brain/7009ead4-7782-4457-b415-acd964353b9d/scratch/beetroot_music.wav",
+  "musicLevelDb": -15,
+  "audioFadeOutSeconds": 1.6,
+  "colorGrade": true,
+  "style": {
+    "id": "apple-asmr-editorial",
+    "palette": {
+      "background": "#111112",
+      "surface": "#1D1D1F",
+      "primary": "#F5F5F7",
+      "accent": "#BF485E",
+      "text": "#F5F5F7",
+      "textMuted": "#D2D2D7"
+    },
+    "typography": {
+      "headlineFont": "AstaSans-Medium",
+      "bodyFont": "Inter-Regular",
+      "headlineSize": 48,
+      "subtitleSize": 31,
+      "tracking": 12
+    },
+    "motion": {
+      "enterDuration": 0.45,
+      "exitDuration": 0.35,
+      "offsetY": 16,
+      "motionBlur": true
+    }
+  },
+  "clips": [
+    {
+      "name": "01_ASMR_Hook_Pour",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180284.MP4",
+      "srcIn": 9.2,
+      "srcOut": 11.63,
+      "compStart": 0.0,
+      "compDuration": 2.43,
+      "mute": false,
+      "audioLevelDb": -1,
+      "scaleZoom": [100, 102]
+    },
+    {
+      "name": "02_Beetroot_Peel_Smooth",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180274.MP4",
+      "srcIn": 2.0,
+      "srcOut": 14.0,
+      "compStart": 2.43,
+      "compDuration": 3.57,
+      "mute": true
+    },
+    {
+      "name": "03_ASMR_Beetroot_Chop",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180276.MP4",
+      "srcIn": 18.0,
+      "srcOut": 21.18,
+      "compStart": 6.0,
+      "compDuration": 3.18,
+      "mute": false,
+      "audioLevelDb": -2
+    },
+    {
+      "name": "04_Carrot_Peel_Smooth",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180277.MP4",
+      "srcIn": 2.0,
+      "srcOut": 10.0,
+      "compStart": 9.18,
+      "compDuration": 2.32,
+      "mute": true
+    },
+    {
+      "name": "05_ASMR_Carrot_Chop",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180277.MP4",
+      "srcIn": 46.0,
+      "srcOut": 48.8,
+      "compStart": 11.5,
+      "compDuration": 2.8,
+      "mute": false,
+      "audioLevelDb": -2
+    },
+    {
+      "name": "06_ASMR_Apple_Slice",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180278.MP4",
+      "srcIn": 10.0,
+      "srcOut": 13.7,
+      "compStart": 14.3,
+      "compDuration": 3.7,
+      "mute": false,
+      "audioLevelDb": -2
+    },
+    {
+      "name": "07_Cucumber_Peel_Smooth",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180279.MP4",
+      "srcIn": 16.5,
+      "srcOut": 26.5,
+      "compStart": 18.0,
+      "compDuration": 2.3,
+      "mute": true
+    },
+    {
+      "name": "08_ASMR_Cucumber_Slice",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180279.MP4",
+      "srcIn": 36.0,
+      "srcOut": 38.7,
+      "compStart": 20.3,
+      "compDuration": 2.7,
+      "mute": false,
+      "audioLevelDb": -2
+    },
+    {
+      "name": "09_ASMR_Ginger_Slice",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180280.MP4",
+      "srcIn": 6.0,
+      "srcOut": 8.83,
+      "compStart": 23.0,
+      "compDuration": 2.83,
+      "mute": false,
+      "audioLevelDb": -2
+    },
+    {
+      "name": "10_Load_Beetroot",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180281.MP4",
+      "srcIn": 15.0,
+      "srcOut": 21.5,
+      "compStart": 25.83,
+      "compDuration": 1.77,
+      "mute": true
+    },
+    {
+      "name": "11_Load_Apple",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180281.MP4",
+      "srcIn": 39.0,
+      "srcOut": 45.5,
+      "compStart": 27.6,
+      "compDuration": 1.8,
+      "mute": true
+    },
+    {
+      "name": "12_Load_Greens",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180281.MP4",
+      "srcIn": 62.0,
+      "srcOut": 71.0,
+      "compStart": 29.4,
+      "compDuration": 1.86,
+      "mute": true
+    },
+    {
+      "name": "13_ColdPress_Start",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180282.MP4",
+      "srcIn": 8.0,
+      "srcOut": 26.0,
+      "compStart": 31.26,
+      "compDuration": 2.54,
+      "mute": true
+    },
+    {
+      "name": "14_ASMR_ColdPress_Hum",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180282.MP4",
+      "srcIn": 95.0,
+      "srcOut": 97.3,
+      "compStart": 33.8,
+      "compDuration": 2.3,
+      "mute": false,
+      "audioLevelDb": -6
+    },
+    {
+      "name": "15_ASMR_Spout_Pour",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180283.MP4",
+      "srcIn": 5.5,
+      "srcOut": 9.9,
+      "compStart": 36.1,
+      "compDuration": 4.4,
+      "mute": false,
+      "audioLevelDb": -1,
+      "scaleZoom": [100, 103]
+    },
+    {
+      "name": "16_ASMR_Final_Glass_Pour",
+      "file": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180284.MP4",
+      "srcIn": 8.2,
+      "srcOut": 12.08,
+      "compStart": 40.5,
+      "compDuration": 3.88,
+      "mute": false,
+      "audioLevelDb": -1,
+      "scaleZoom": [100, 102],
+      "fadeOut": 0.6
+    }
+  ],
+  "titles": [
+    {
+      "name": "Title_Hook",
+      "text": "Fresh Beetroot Blend",
+      "role": "headline",
+      "font": "AstaSans-Medium",
+      "startTime": 0.12,
+      "duration": 2.2,
+      "yPct": 15.5,
+      "fontSize": 48
+    },
+    {
+      "name": "Sub_Hook",
+      "text": "Five whole ingredients. Cold-pressed.",
+      "role": "label",
+      "font": "Inter-Regular",
+      "color": "#D2D2D7",
+      "startTime": 0.3,
+      "duration": 2.0,
+      "yPct": 19.2,
+      "fontSize": 25
+    },
+    {
+      "name": "Kicker_01_Beetroot",
+      "text": "01  BEETROOT",
+      "role": "label",
+      "font": "Inter-Medium",
+      "color": "#D2D2D7",
+      "startTime": 2.7,
+      "duration": 4.8,
+      "yPct": 75.0,
+      "fontSize": 22
+    },
+    {
+      "name": "Fact_01_Beetroot",
+      "text": "Natural nitrates support steady blood flow",
+      "role": "label",
+      "font": "AstaSans-Medium",
+      "startTime": 2.85,
+      "duration": 4.65,
+      "yPct": 78.2,
+      "fontSize": 31
+    },
+    {
+      "name": "Kicker_02_Carrot",
+      "text": "02  CARROT",
+      "role": "label",
+      "font": "Inter-Medium",
+      "color": "#D2D2D7",
+      "startTime": 9.35,
+      "duration": 4.3,
+      "yPct": 75.0,
+      "fontSize": 22
+    },
+    {
+      "name": "Fact_02_Carrot",
+      "text": "Beta-carotene adds gentle natural sweetness",
+      "role": "label",
+      "font": "AstaSans-Medium",
+      "startTime": 9.5,
+      "duration": 4.15,
+      "yPct": 78.2,
+      "fontSize": 31
+    },
+    {
+      "name": "Kicker_03_Apple",
+      "text": "03  APPLE",
+      "role": "label",
+      "font": "Inter-Medium",
+      "color": "#D2D2D7",
+      "startTime": 14.5,
+      "duration": 3.2,
+      "yPct": 75.0,
+      "fontSize": 22
+    },
+    {
+      "name": "Fact_03_Apple",
+      "text": "Crisp acidity balances the earthy beetroot",
+      "role": "label",
+      "font": "AstaSans-Medium",
+      "startTime": 14.65,
+      "duration": 3.05,
+      "yPct": 78.2,
+      "fontSize": 31
+    },
+    {
+      "name": "Kicker_04_Cucumber",
+      "text": "04  CUCUMBER",
+      "role": "label",
+      "font": "Inter-Medium",
+      "color": "#D2D2D7",
+      "startTime": 18.2,
+      "duration": 4.2,
+      "yPct": 75.0,
+      "fontSize": 22
+    },
+    {
+      "name": "Fact_04_Cucumber",
+      "text": "96% water — keeps the finish light and hydrating",
+      "role": "label",
+      "font": "AstaSans-Medium",
+      "startTime": 18.35,
+      "duration": 4.05,
+      "yPct": 78.2,
+      "fontSize": 31
+    },
+    {
+      "name": "Kicker_05_Ginger",
+      "text": "05  GINGER",
+      "role": "label",
+      "font": "Inter-Medium",
+      "color": "#D2D2D7",
+      "startTime": 23.1,
+      "duration": 2.55,
+      "yPct": 75.0,
+      "fontSize": 22
+    },
+    {
+      "name": "Fact_05_Ginger",
+      "text": "A small slice for a clean, warming finish",
+      "role": "label",
+      "font": "AstaSans-Medium",
+      "startTime": 23.25,
+      "duration": 2.4,
+      "yPct": 78.2,
+      "fontSize": 31
+    },
+    {
+      "name": "Kicker_06_ColdPress",
+      "text": "COLD-PRESSED",
+      "role": "label",
+      "font": "Inter-Medium",
+      "color": "#D2D2D7",
+      "startTime": 26.2,
+      "duration": 4.6,
+      "yPct": 75.0,
+      "fontSize": 22
+    },
+    {
+      "name": "Fact_06_ColdPress",
+      "text": "Slow extraction preserves enzymes and colour",
+      "role": "label",
+      "font": "AstaSans-Medium",
+      "startTime": 26.35,
+      "duration": 4.45,
+      "yPct": 78.2,
+      "fontSize": 31
+    },
+    {
+      "name": "Title_Outro",
+      "text": "Fresh Beetroot Blend",
+      "role": "headline",
+      "font": "AstaSans-Medium",
+      "startTime": 41.0,
+      "duration": 3.0,
+      "yPct": 15.5,
+      "fontSize": 44
+    },
+    {
+      "name": "Sub_Outro",
+      "text": "Pure, cold-pressed in under five minutes.",
+      "role": "label",
+      "font": "Inter-Regular",
+      "color": "#D2D2D7",
+      "startTime": 41.2,
+      "duration": 2.8,
+      "yPct": 19.0,
+      "fontSize": 24
+    }
+  ]
+}

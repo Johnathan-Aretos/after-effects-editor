@@ -41,8 +41,15 @@ Use this skill whenever the user asks to edit, style, animate, inspect, or rende
    - List all scripts: `node bin/ae-edit.mjs scripts`
    - Run any script: `node bin/ae-edit.mjs run comp-detail '{"compact":true,"limit":25}'`
    - Batch edits: `node bin/ae-edit.mjs batch '{"target":{"type":"text"},"actions":[{"op":"animate-in","duration":0.3,"offsetY":60,"ease":"snappy"}],"dryRun":true}'`
-5. **Visual Feedback Loop**
-   - Render a frame or multi-frame contact sheet and inspect the returned PNG with `read_file`:
+5. **Visual Review & Human Feedback Loop (CRITICAL)**
+   - **Before cutting any raw clip:** Never guess `srcIn`/`srcOut` from a sparse thumbnail! Run `node bin/ae-edit.mjs index-clip <video.mp4>` to generate a dense **2-second grid** and inspect it with `read_file` so setup/fidgeting/rolling frames are skipped cleanly.
+   - **Lint every EDL before building:** `node bin/ae-edit.mjs lint-edl projects/<name>.edl.json --style <styleId>` (catches black gaps, speed/zoom boundary violations, and missing audio).
+   - **Pick up frame-accurate human comments from AE Timeline Markers:** When the user leaves markers in After Effects (`*` or `Layer → Markers → Add Marker`) on anything that feels off, run:
+     ```bash
+     node bin/ae-edit.mjs review-notes
+     ```
+     This returns every marker's exact timestamp, comment, active video/text layers, and exact source file timecode (`sourceTimeAtMarker`) so you can fix clips directly with `node bin/ae-edit.mjs run retime-layer '{...}'` or `motion-composer` / `swap-theme`.
+   - **Visual check:** Render a frame or contact sheet and inspect with `read_file`:
      ```bash
      node bin/ae-edit.mjs preview frame
      node bin/ae-edit.mjs preview sheet '{"count":6}'
