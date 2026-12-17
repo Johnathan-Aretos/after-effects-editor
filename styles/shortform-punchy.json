@@ -1,0 +1,73 @@
+{
+  "id": "shortform-punchy",
+  "name": "High-Retention Short-Form",
+  "version": "1.0.0",
+  "description": "Fast, punchy vertical editing grammar built for Reels, TikTok, and YouTube Shorts. Snappy entrances, bold kinetic captions, tight staggers, and high-contrast accents.",
+  "vibe": ["energetic", "snappy", "high-contrast", "social-native"],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "safeMarginPct": 10
+  },
+  "palette": {
+    "background": "#0B0D12",
+    "surface": "#161A24",
+    "primary": "#FFFFFF",
+    "accent": "#FFE047",
+    "text": "#FFFFFF",
+    "textMuted": "#B8C0D4"
+  },
+  "typography": {
+    "headlineFont": "Anton-Regular",
+    "bodyFont": "Montserrat-Bold",
+    "captionFont": "Montserrat-Black",
+    "headlineSize": 96,
+    "subtitleSize": 44,
+    "captionSize": 76,
+    "tracking": 10,
+    "allCapsHeadlines": true
+  },
+  "motion": {
+    "defaultEase": "snappy",
+    "defaultPreset": "overshoot-pop",
+    "enterDuration": 0.25,
+    "exitDuration": 0.18,
+    "staggerFrames": 2,
+    "offsetY": 70,
+    "offsetX": 0,
+    "overshoot": true,
+    "motionBlur": true,
+    "textRevealUnit": "words"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 2.5,
+    "holdSeconds": 1.6,
+    "transitionFrames": 6,
+    "notes": "Keep visual momentum every 2-3 seconds with micro-zooms, keyword pops, or callout badges. Avoid dead air on entrances."
+  },
+  "captions": {
+    "yPositionPct": 72,
+    "maxWordsPerChunk": 3,
+    "backgroundPill": true,
+    "pillPadding": 22,
+    "pillColor": "#0B0D12",
+    "strokeWidth": 6,
+    "strokeColor": "#0B0D12",
+    "dropShadow": true,
+    "popScale": 112
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 10,
+    "paddingX": 32,
+    "paddingY": 18,
+    "cornerRadius": 16,
+    "surfaceOpacity": 92
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  }
+}

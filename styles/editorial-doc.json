@@ -1,0 +1,73 @@
+{
+  "id": "editorial-doc",
+  "name": "Editorial Documentary",
+  "version": "1.0.0",
+  "description": "Restrained, cinematic YouTube essay and documentary style. Warm neutral tones, refined typography, gentle eases, and deliberate pacing.",
+  "vibe": ["cinematic", "editorial", "warm", "restrained"],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "safeMarginPct": 8
+  },
+  "palette": {
+    "background": "#121110",
+    "surface": "#1E1C19",
+    "primary": "#F4EFE6",
+    "accent": "#D97745",
+    "text": "#F4EFE6",
+    "textMuted": "#A89F91"
+  },
+  "typography": {
+    "headlineFont": "PlayfairDisplay-Bold",
+    "bodyFont": "Lora-Regular",
+    "captionFont": "Inter-Regular",
+    "headlineSize": 78,
+    "subtitleSize": 34,
+    "captionSize": 42,
+    "tracking": 15,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "blur-fade",
+    "enterDuration": 0.75,
+    "exitDuration": 0.55,
+    "staggerFrames": 5,
+    "offsetY": 28,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": false,
+    "textRevealUnit": "lines"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 7.0,
+    "holdSeconds": 4.0,
+    "transitionFrames": 14,
+    "notes": "Favor slow, confident fades and subtle drifts over bounces. Give titles and pull-quotes room to land."
+  },
+  "captions": {
+    "yPositionPct": 88,
+    "maxWordsPerChunk": 7,
+    "backgroundPill": false,
+    "pillPadding": 14,
+    "pillColor": "#121110",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-left",
+    "accentBarWidth": 4,
+    "paddingX": 24,
+    "paddingY": 14,
+    "cornerRadius": 2,
+    "surfaceOpacity": 82
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": true
+  }
+}

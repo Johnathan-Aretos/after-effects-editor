@@ -1,0 +1,85 @@
+# after-effects-editor
+
+An AI-powered **Adobe After Effects editing engine** combining:
+- **Live AE Bridge** — built on [`aedev-tools/adobe-agent-skills`](https://github.com/aedev-tools/adobe-agent-skills) (Apache 2.0, 66 battle-tested `.jsx` scripts + macOS JXA / Windows runner).
+- **Editing Style Packs (`styles/`)** — reusable visual, typographic, color, motion, and pacing bibles so every edit for a client, channel, or vibe stays consistent.
+- **High-Level Recipes (`engine/recipe-compiler.mjs` + `engine/custom-scripts/`)** — compile a Style Pack + content into validated, single-undo-group AE builds (`style-rig`, `lower-third`, `title-card`, `animate-text`, `text-pills`, `responsive-reframe`).
+- **Local MCP Server (`bin/ae-mcp.mjs`) + CLI (`bin/ae-edit.mjs`) + Workspace Skill (`.agent/skills/after-effects-editor/SKILL.md`)** — zero external npm dependencies (Node 22+).
+
+---
+
+## Quickstart
+
+1. Open **Adobe After Effects** and enable:
+   **Settings → Scripting & Expressions → Allow Scripts to Write Files and Access Network**
+2. Verify the live bridge:
+   ```bash
+   npm run doctor
+   ```
+3. Explore Style Packs & recipes:
+   ```bash
+   node bin/ae-edit.mjs styles
+   node bin/ae-edit.mjs recipes
+   ```
+4. Try a dry-run recipe, then apply:
+   ```bash
+   node bin/ae-edit.mjs recipe style-rig --style shortform-punchy
+   node bin/ae-edit.mjs recipe style-rig --style shortform-punchy --apply
+   node bin/ae-edit.mjs recipe title-card --style shortform-punchy --params '{"headline":"Wait for it...","subtitle":"3 editing tricks"}' --apply
+   ```
+5. Visually inspect the result:
+   ```bash
+   node bin/ae-edit.mjs preview sheet '{"count":6}'
+   ```
+
+---
+
+## Starter Style Packs
+
+| Style ID | Format | Vibe | Default Ease |
+| --- | --- | --- | --- |
+| `shortform-punchy` | `1080x1920 @ 30fps` | High-retention Reels / TikTok / Shorts, kinetic pops, bold yellow accent | `snappy` (0.25s, 2f stagger) |
+| `saas-clean` | `1920x1080 @ 60fps` | Clean product launch & UI motion, crisp cards, blue accent | `smooth` (0.55s, 4f stagger) |
+| `editorial-doc` | `1920x1080 @ 24fps` | Restrained YouTube essay / documentary, warm tones, serif headlines | `smooth` (0.75s, 5f stagger) |
+
+To bind a specific project to a style with custom brand overrides, copy [`projects/example.project.json`](projects/example.project.json) to `projects/<your-project>.project.json` and pass `--project <your-project>`.
+
+---
+
+## Connecting the Local MCP Server
+
+Add this entry to your MCP client config (Antigravity, Claude Code, Cursor, Codex):
+
+```json
+{
+  "mcpServers": {
+    "after-effects-editor": {
+      "command": "node",
+      "args": ["/Users/johnathanaretos/Development/after-effects-editor/bin/ae-mcp.mjs"]
+    },
+    "premiere-pro": {
+      "command": "premiere-pro-mcp"
+    }
+  }
+}
+```
+
+Exposed MCP tools:
+- `ae_doctor` — verify AE connection & active comp
+- `ae_inspect` — read-only project/comp/layer inspection & diagnostics
+- `ae_list_styles` / `ae_get_style` — discover and load Style Packs or project bindings
+- `ae_run_recipe` — compile & run style-driven motion recipes (`dryRun` by default)
+- `ae_batch` — validated single-undo-group batch edits
+- `ae_run_script` — run any of the 66 vendored `adobe-agent-skills` scripts or custom scripts
+- `ae_preview` — capture single-frame PNG or multi-frame contact sheet
+
+---
+
+## Development & Tests
+
+```bash
+npm test
+```
+
+## Credits
+Built on [`aedev-tools/adobe-agent-skills`](https://github.com/aedev-tools/adobe-agent-skills) (Apache 2.0, see `engine/ae-skills/LICENSE`).

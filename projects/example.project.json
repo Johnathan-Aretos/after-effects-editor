@@ -1,0 +1,13 @@
+{
+  "projectName": "example-reel",
+  "style": "shortform-punchy",
+  "overrides": {
+    "palette": {
+      "accent": "#00E5A8"
+    },
+    "typography": {
+      "headlineSize": 92
+    }
+  },
+  "notes": "Duplicate this file per project (e.g. projects/client-launch.project.json) to lock a Style Pack + brand overrides."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "after-effects-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-driven Adobe After Effects editing engine with reusable Style Packs, high-level motion recipes, CLI, and local MCP server.",
+  "bin": {
+    "ae-edit": "./bin/ae-edit.mjs",
+    "ae-mcp": "./bin/ae-mcp.mjs"
+  },
+  "scripts": {
+    "doctor": "node bin/ae-edit.mjs doctor",
+    "styles": "node bin/ae-edit.mjs styles",
+    "mcp": "node bin/ae-mcp.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "After Effects Editor Style Pack",
+  "description": "Declarative visual, typographic, color, motion, and pacing grammar for repeatable After Effects editing.",
+  "type": "object",
+  "required": ["id", "name", "description", "format", "palette", "typography", "motion", "pacing", "captions", "lowerThird"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "vibe": { "type": "array", "items": { "type": "string" } },
+    "format": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "fps": { "type": "number" },
+        "safeMarginPct": { "type": "number" }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "background": { "type": "string" },
+        "surface": { "type": "string" },
+        "primary": { "type": "string" },
+        "accent": { "type": "string" },
+        "text": { "type": "string" },
+        "textMuted": { "type": "string" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "headlineFont": { "type": "string" },
+        "bodyFont": { "type": "string" },
+        "captionFont": { "type": "string" },
+        "headlineSize": { "type": "number" },
+        "subtitleSize": { "type": "number" },
+        "captionSize": { "type": "number" },
+        "tracking": { "type": "number" },
+        "allCapsHeadlines": { "type": "boolean" }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "defaultEase": { "type": "string", "enum": ["smooth", "snappy", "bounce", "linear"] },
+        "enterDuration": { "type": "number" },
+        "exitDuration": { "type": "number" },
+        "staggerFrames": { "type": "integer" },
+        "offsetY": { "type": "number" },
+        "offsetX": { "type": "number" },
+        "overshoot": { "type": "boolean" },
+        "motionBlur": { "type": "boolean" },
+        "textRevealUnit": { "type": "string", "enum": ["characters", "words", "lines"] }
+      }
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "patternInterruptSeconds": { "type": "number" },
+        "holdSeconds": { "type": "number" },
+        "transitionFrames": { "type": "integer" },
+        "notes": { "type": "string" }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "yPositionPct": { "type": "number" },
+        "maxWordsPerChunk": { "type": "integer" },
+        "backgroundPill": { "type": "boolean" },
+        "pillPadding": { "type": "number" },
+        "pillColor": { "type": "string" },
+        "strokeWidth": { "type": "number" },
+        "strokeColor": { "type": "string" },
+        "dropShadow": { "type": "boolean" },
+        "popScale": { "type": "number" }
+      }
+    },
+    "lowerThird": {
+      "type": "object",
+      "properties": {
+        "anchor": { "type": "string", "enum": ["bottom-left", "bottom-center", "top-left"] },
+        "accentBarWidth": { "type": "number" },
+        "paddingX": { "type": "number" },
+        "paddingY": { "type": "number" },
+        "cornerRadius": { "type": "number" },
+        "surfaceOpacity": { "type": "number" }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "dropShadow": { "type": "boolean" },
+        "subtleGlow": { "type": "boolean" },
+        "filmGrain": { "type": "boolean" }
+      }
+    }
+  }
+}

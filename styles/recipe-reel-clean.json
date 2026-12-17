@@ -1,0 +1,174 @@
+{
+  "id": "recipe-reel-clean",
+  "name": "Clean Recipe & Process Reel",
+  "version": "2.0.0",
+  "description": "Warm, organic vertical process-reel style that balances two equal pillars: locking cuts and energy to the soundtrack while clearly showcasing every tactile step of creating the recipe.",
+  "vibe": ["warm", "organic", "minimal", "tactile", "music-driven"],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97,
+    "safeMarginPct": 8
+  },
+  "palette": {
+    "background": "#181412",
+    "surface": "#2A211D",
+    "primary": "#FFFFFF",
+    "accent": "#9E1B32",
+    "text": "#FFFFFF",
+    "textMuted": "#F2E9E4"
+  },
+  "typography": {
+    "headlineFont": "Caveat-Bold",
+    "bodyFont": "DMSans-Regular",
+    "captionFont": "DMSans-Medium",
+    "headlineSize": 66,
+    "subtitleSize": 46,
+    "captionSize": 48,
+    "tracking": 12,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "blur-fade",
+    "enterDuration": 0.35,
+    "exitDuration": 0.25,
+    "staggerFrames": 3,
+    "offsetY": 24,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": true,
+    "textRevealUnit": "words"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 2.8,
+    "holdSeconds": 2.4,
+    "transitionFrames": 6,
+    "notes": "Open with a 2.4s money-shot hook + script title. Cut prep steps cleanly on music beats using brisk sped-up action (no dead air). Hit the final pour right on the main music drop."
+  },
+  "captions": {
+    "yPositionPct": 74,
+    "maxWordsPerChunk": 4,
+    "backgroundPill": false,
+    "pillPadding": 14,
+    "pillColor": "#181412",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 4,
+    "paddingX": 24,
+    "paddingY": 14,
+    "cornerRadius": 12,
+    "surfaceOpacity": 0
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  },
+  "boundaries": {
+    "mustPreserve": [
+      "Every ingredient must be visually identifiable on the board before it is chopped or loaded.",
+      "Showcase the real physical creation process in chronological order (prep -> load -> extract -> pour).",
+      "Let hero texture/color moments (freshly cut produce, juicer extraction, crimson pour) breathe cleanly.",
+      "Keep framing true to source vertical composition (100% base scale; subtle 103-105% drift max on hero shots)."
+    ],
+    "neverDo": [
+      "Never use loud pill-box captions, emojis, neon outlines, or flashy glitch/whip-zoom transitions.",
+      "Never leave black gaps, dead frames, or unmotivated holds between cuts.",
+      "Never speed up hero pour shots so fast that the liquid texture looks unnatural.",
+      "Never drown out the clean kitchen aesthetic with heavy LUTs or over-saturated color grades."
+    ],
+    "speedLimits": {
+      "minSpeedX": 0.8,
+      "maxSpeedX": 14.0,
+      "prepTargetSpeedX": [2.5, 6.5],
+      "heroMaxSpeedX": 3.5
+    },
+    "framing": {
+      "preserveSourceAspect": true,
+      "maxScaleZoomPct": 106,
+      "respectRotationMetadata": true
+    }
+  },
+  "musicSync": {
+    "mode": "beat-driven",
+    "cutOn": ["section-changes", "downbeats", "percussive-claps"],
+    "audioRules": {
+      "muteRawCameraAudio": true,
+      "endFadeOutSeconds": 1.2,
+      "duckUnderVoiceDb": 0
+    },
+    "sections": [
+      {
+        "id": "intro_hook",
+        "energy": "medium-warm",
+        "targetClipDurationSec": [2.0, 2.8],
+        "purpose": "Immediate visual payoff (finished pour) + cursive recipe title before jumping into step 1."
+      },
+      {
+        "id": "verse_prep",
+        "energy": "steady-groove",
+        "targetClipDurationSec": [2.2, 4.2],
+        "purpose": "Introduce each ingredient on beat with minimal lowercase label and tactile peel/chop action."
+      },
+      {
+        "id": "buildup_load_press",
+        "energy": "rising",
+        "targetClipDurationSec": [1.5, 2.6],
+        "purpose": "Accelerate cut rhythm as ingredients stack into the juicer and the chamber begins pressing."
+      },
+      {
+        "id": "drop_payoff",
+        "energy": "peak",
+        "targetClipDurationSec": [3.5, 4.8],
+        "purpose": "Land the spout-open / vibrant crimson pour right on the main musical drop with subtle push-in."
+      },
+      {
+        "id": "outro_resolve",
+        "energy": "warm-finish",
+        "targetClipDurationSec": [3.0, 4.2],
+        "purpose": "Full-circle glass pour + gentle fade-out synced to the music tail."
+      }
+    ]
+  },
+  "storyArc": {
+    "type": "creation-process",
+    "beats": [
+      {
+        "id": "hook",
+        "required": true,
+        "visualProof": "Finished drink pouring into garnished glass",
+        "titleRule": "Cursive recipe name in upper safe zone (yPct ~14-18%)"
+      },
+      {
+        "id": "ingredients_prep",
+        "required": true,
+        "visualProof": "Each raw ingredient placed, peeled, and cut on cutting board",
+        "titleRule": "Clean lowercase sans-serif quantity + ingredient label in lower third (yPct ~74%)"
+      },
+      {
+        "id": "assembly_load",
+        "required": true,
+        "visualProof": "Cut ingredients layered visibly inside the juicer hopper",
+        "titleRule": "No text — let the color contrast and rising music carry momentum"
+      },
+      {
+        "id": "extraction",
+        "required": true,
+        "visualProof": "Juicer pressing produce into deep red liquid",
+        "titleRule": "No text — visual tension before the drop"
+      },
+      {
+        "id": "payoff_pour",
+        "required": true,
+        "visualProof": "Spout opening into pitcher + final pour into ribbed glass",
+        "titleRule": "Optional subtle closing card or clean unadorned finish"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "saas-clean",
+  "name": "Clean SaaS & Product Motion",
+  "version": "1.0.0",
+  "description": "Crisp, modern product-launch and explainer style. Smooth Bezier glides, disciplined grids, clean UI surfaces, and understated accent highlights.",
+  "vibe": ["minimal", "precise", "modern", "tech"],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "safeMarginPct": 7
+  },
+  "palette": {
+    "background": "#0F1117",
+    "surface": "#1C212E",
+    "primary": "#F8FAFC",
+    "accent": "#4F8CFF",
+    "text": "#F8FAFC",
+    "textMuted": "#94A3B8"
+  },
+  "typography": {
+    "headlineFont": "PlusJakartaSans-Bold",
+    "bodyFont": "Inter-Medium",
+    "captionFont": "Inter-SemiBold",
+    "headlineSize": 84,
+    "subtitleSize": 36,
+    "captionSize": 46,
+    "tracking": -10,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "smooth-glide",
+    "enterDuration": 0.55,
+    "exitDuration": 0.35,
+    "staggerFrames": 4,
+    "offsetY": 48,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": true,
+    "textRevealUnit": "lines"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 4.5,
+    "holdSeconds": 2.8,
+    "transitionFrames": 12,
+    "notes": "Let UI cards and typography breathe. Align entrances on clean rhythmic beats with consistent 4-frame staggers."
+  },
+  "captions": {
+    "yPositionPct": 86,
+    "maxWordsPerChunk": 6,
+    "backgroundPill": true,
+    "pillPadding": 18,
+    "pillColor": "#1C212E",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": false,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-left",
+    "accentBarWidth": 6,
+    "paddingX": 28,
+    "paddingY": 16,
+    "cornerRadius": 12,
+    "surfaceOpacity": 90
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": true,
+    "filmGrain": false
+  }
+}
