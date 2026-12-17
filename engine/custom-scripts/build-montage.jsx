@@ -169,6 +169,21 @@
             } catch (eVib) {}
         }
 
+        // 2b. Optional ultra-soft feathered contrast scrim behind text zone (zero hard edges)
+        if (args.editorialScrim === true) {
+            var scrim = comp.layers.addSolid([0.04, 0.03, 0.03], "Scrim_Soft_Contrast", width, height, 1.0, duration);
+            scrim.label = 8;
+            var scrimMask = scrim.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+            var scrimShape = new Shape();
+            var bandTop = Math.round(height * (args.scrimTopPct !== undefined ? args.scrimTopPct : 0.25));
+            var bandBot = Math.round(height * (args.scrimBottomPct !== undefined ? args.scrimBottomPct : 0.48));
+            scrimShape.vertices = [[-100, bandTop], [width + 100, bandTop], [width + 100, bandBot], [-100, bandBot]];
+            scrimShape.closed = true;
+            scrimMask.property("ADBE Mask Shape").setValue(scrimShape);
+            scrimMask.property("ADBE Mask Feather").setValue([0, 220]);
+            scrim.property("ADBE Transform Group").property("ADBE Opacity").setValue(args.scrimOpacity !== undefined ? args.scrimOpacity : 22);
+        }
+
         // 3. Titles & Ingredient Labels
         var placedTitles = [];
         var easeIn = new KeyframeEase(0, 75);

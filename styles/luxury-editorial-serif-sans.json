@@ -1,0 +1,95 @@
+{
+  "id": "luxury-editorial-serif-sans",
+  "name": "Luxury Editorial (Serif Italic + Geometric Sans)",
+  "version": "1.0.0",
+  "description": "High-craft editorial short-form style pairing Plus Jakarta Sans Bold with Playfair Display SemiBold Italic over an invisible feathered contrast scrim, eye-level 35-40% mobile safe placement, real 1.0x ASMR craft foley, and per-word cubic-bezier reveals.",
+  "vibe": ["luxury", "editorial", "tactile", "warm", "high-craft"],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97,
+    "safeMarginPct": 9
+  },
+  "palette": {
+    "background": "#12100F",
+    "surface": "#1F1B19",
+    "primary": "#FAF6F0",
+    "accent": "#F3E5D8",
+    "text": "#FAF6F0",
+    "textMuted": "#EFE6DC"
+  },
+  "typography": {
+    "headlineFont": "PlusJakartaSans-Bold",
+    "bodyFont": "PlayfairDisplayItalic-SemiBold",
+    "captionFont": "PlayfairDisplayItalic-SemiBold",
+    "headlineSize": 62,
+    "subtitleSize": 50,
+    "captionSize": 48,
+    "tracking": 18,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "apple-mask-reveal",
+    "enterDuration": 0.45,
+    "exitDuration": 0.3,
+    "staggerFrames": 3,
+    "offsetY": 22,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": true,
+    "textRevealUnit": "words"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 2.8,
+    "holdSeconds": 2.8,
+    "transitionFrames": 6,
+    "notes": "Magazine-grade pairing: crisp geometric sans-serif title + warm Playfair SemiBold Italic benefit line, protected by an invisible 22% feathered scrim so white text pops cleanly over bright highlights."
+  },
+  "captions": {
+    "yPositionPct": 38,
+    "maxWordsPerChunk": 6,
+    "backgroundPill": false,
+    "pillPadding": 12,
+    "pillColor": "#12100F",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 0,
+    "paddingX": 20,
+    "paddingY": 12,
+    "cornerRadius": 0,
+    "surfaceOpacity": 0
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  },
+  "boundaries": {
+    "mustPreserve": [
+      "Pair Plus Jakarta Sans Bold with Playfair Display SemiBold Italic (never Thin/Regular serif) for mobile compression survival.",
+      "Protect white typography with a soft feathered scrim (~20-24%) + gentle drop shadow instead of opaque boxes.",
+      "Place all primary lockups in the 34-41% eye-level safe zone and outro CTAs in 25-31% above the hero glass."
+    ],
+    "neverDo": [
+      "Never use neon strokes, opaque pill boxes, or bouncy cartoon pop-ins.",
+      "Never use Playfair Italic below 44px on 1080x1920 vertical video."
+    ],
+    "speedLimits": {
+      "minSpeedX": 0.9,
+      "maxSpeedX": 12.0,
+      "prepTargetSpeedX": [3.0, 6.5],
+      "heroMaxSpeedX": 3.0
+    },
+    "framing": {
+      "preserveSourceAspect": true,
+      "maxScaleZoomPct": 105,
+      "respectRotationMetadata": true
+    }
+  }
+}
