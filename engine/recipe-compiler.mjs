@@ -45,6 +45,11 @@ export const RECIPES = [
     description: "Instantly swap a comp's fonts, colors, overlay effects, and Motion Composer pacing sliders to a different channel/brand Style Pack in one undo group.",
     script: "swap-theme",
   },
+  {
+    id: "pro-text",
+    description: "Apply MIT AE-Text-Animator per-word/per-character cubic-bezier presets (apple-word-blur, apple-mask-reveal, kinetic-word-pop, editorial-char-glide, spring-bounce) using native AE Text Animators + Expression Selectors.",
+    script: "pro-text-animator",
+  },
 ];
 
 export function compileRecipe(recipeId, style, params = {}) {
@@ -192,6 +197,21 @@ export function compileRecipe(recipeId, style, params = {}) {
         args: {
           ...(params.compName ? { compName: params.compName } : {}),
           style,
+          dryRun,
+        },
+      };
+    }
+
+    case "pro-text": {
+      const defaultPreset =
+        style.motion.overshoot ? "kinetic-word-pop" : "apple-word-blur";
+      return {
+        script: "pro-text-animator",
+        args: {
+          ...(params.compName ? { compName: params.compName } : {}),
+          ...(params.target ? { target: params.target } : {}),
+          preset: params.preset ?? defaultPreset,
+          ...(params.overrides ? { overrides: params.overrides } : {}),
           dryRun,
         },
       };
