@@ -16,6 +16,18 @@ Use this skill whenever the user asks to edit, style, animate, inspect, or rende
 - Adobe After Effects must be open on macOS (or Windows).
 - In AE: **Settings → Scripting & Expressions → Allow Scripts to Write Files and Access Network**.
 
+## Select a style plugin
+
+Run `node bin/ae-edit.mjs styles` to discover style packs and plugins. Load the selected ID with `node bin/ae-edit.mjs style-show <id>` or MCP `ae_get_style`. For plugins, the result includes their editing knowledge, reference paths, and asset manifest. Apply the selected knowledge to the project and use the same ID for lint, recipes and project bindings. For music-driven editorial juicing videos, use `juice-rhythm`.
+
+## Relink portable examples
+
+Use `node bin/ae-edit.mjs relink-edl <reference.json> <local.json> --media-dir <media folder>` or MCP `ae_relink_edl` before rendering reference EDLs with relative media paths. Keep local media, licensed music, Adobe saves and generated analysis outside Git. Confirm all files resolved and install bundled OFL fonts on the target machine.
+
+## Media analysis
+
+Read the selected style's `analysis` recommendations from style-show or ae_get_style. Discover and run tools through `node bin/ae-edit.mjs analysis-tools` and `node bin/ae-edit.mjs analyze <mode> <source>` (MCP ae_list_analysis_tools and ae_analyze_media). See `docs/media-analysis.md` for mode selection, commands, and limitations. Use motion and hand tracking alongside onsets for craft, beat maps for music-led edits, scene detection for references, speech transcription for narration, stems when independent instrument control is useful, and OTIO for editorial interchange. Verify final exports with FFmpeg QC. Confirm model output against actual footage before making timing or caption decisions.
+
 ## Core Workflow
 
 1. **Check Connection & State**
@@ -56,3 +68,7 @@ Use this skill whenever the user asks to edit, style, animate, inspect, or rende
      ```
 6. **Custom ExtendScript Rules**
    - When writing new custom scripts in `engine/custom-scripts/`, follow the vendored rules in `engine/ae-skills/rules/` (ES3 syntax, `var`, `matchName` properties, 1-based layer/item indices, single `app.beginUndoGroup` / `app.endUndoGroup`, and `readArgs()` / `writeResult()`).
+
+## Portable Premiere handoff
+
+For editable cuts with AE typography, render titles and scrim over transparency at sequence dimensions and rate (ProRes 4444). Set `premiereOverlayPath` in a Premiere-only EDL copy for V2. Text remains editable in AE. XML alone maps title metadata to markers. Transfer the full mix separately. For stereo, omit audioPath from the XML copy and place the stereo WAV natively on A1 at zero. The XML audio track may import as a single channel. Verify channel separation, source timing, color, online media, overlay and export duration. Ship the saved project, media, font kit and source EDL together.

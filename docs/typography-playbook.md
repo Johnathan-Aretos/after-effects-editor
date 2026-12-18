@@ -6,6 +6,25 @@ Machine-readable companion for AI agents & linters: [`styles/typography-catalog.
 
 ---
 
+## Juicing videos at 1080 × 1920
+
+Use these house defaults ahead of the general tables for editorial juice reels. See [the example edit](../projects/beetroot-juice-editorial.edl.json). The sizes and timings are starting points for testing on footage. No study establishes a winning font for juice videos.
+
+| Moment | Type and timing | Composition |
+|---|---|---|
+| Opening | Plus Jakarta Sans Bold 80–100 px with one Playfair Display SemiBold Italic accent at 64–80 px | Name the drink in two short lines. Try 35–41% first. |
+| Preparation | Plus Jakarta Sans Bold 60–72 px for the quantity and ingredient together | Hold still for at least 1.7 s for two words. Use 2.5–3.5 s for 5–7 words, excluding fades. Keep a consistent reading position across cuts. |
+| Extraction and pour | Leave the main action free of recipe labels | Let the viewer watch color and texture change. |
+| Closing | Plus Jakarta Sans Bold 56–64 px for one action | Try 25–31% and move above the glass rim if necessary. |
+
+Use warm ivory on dark footage. Check bright frames with a soft shadow and a feathered 22% scrim. Start with a 12 px rise over 280 ms and a 200 ms fade out. Reserve elaborate reveals for the opening. Check the actual AE font object for substitution and inspect the render. The local italic PostScript name is `PlayfairDisplayItalic-SemiBoldItalic`.
+
+The 840 px safe box centers at x = 510. At the builder’s x = 540, only 780 px fits symmetrically. Target 760 px or less and measure both edges, including italic overhang. Check phone-size playback and preview with the intended platform UI.
+
+### Evidence behind the choices
+
+[Tokotype](https://github.com/tokotype/PlusJakartaSans/blob/master/FONTLOG.txt) describes open counters and balanced spacing. That makes Jakarta a useful candidate for quick ingredient reads. [Google Fonts](https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html) describes Playfair as a display face with delicate hairlines, so keep it large. [Pentagram’s Kids Eat in Color](https://www.pentagram.com/work/kids-eat-in-color) illustrates a friendly sans in food education. [MIT AgeLab](https://agelab.mit.edu/transportation-and-livable-communities/projects/glance-based-legibility/) studies size, contrast and typeface together. [TikTok’s food creative guidance](https://ads.tiktok.com/business/en-US/blog/kfc-secret-menu-hacks) recommends short overlays in the safe area.
+
 ## 1. The 3-Tier Font Stack (Free → Adobe CC → Paid Boutique)
 
 ### Tier 1 — 100% Free & Commercial-Safe (SIL OFL / Fontshare)
@@ -79,14 +98,14 @@ Never use more than **2 fonts (or 2 contrasting weights of 1 family)** per video
 
 Mobile viewers watch on a ~6-inch screen in bright environments while scrolling fast. **Sizing and placement matter more than the font itself.**
 
-### Universal Cross-Platform Safe Box (TikTok + Instagram Reels + YouTube Shorts)
+### Working Safe Box (TikTok + Instagram Reels + YouTube Shorts)
 Keep all essential text strictly inside this box on a `1080×1920` canvas:
-- **Safe Width:** `840px – 880px` (`x: 90px` to `930px` — leaves **150px clear on the right** for Like/Comment/Share buttons!)
+- **Safe Width:** `840px` (`x: 90px` to `930px` — leaves **150px clear on the right** for Like/Comment/Share buttons!)
 - **Top Clearance:** Keep below **`250px – 350px`** (`yPct >= 14%`, ideal top hooks at `15%–20%` or eye-level `35%–40%`)
-- **Bottom Clearance:** Keep above **`1340px – 1440px`** (`yPct <= 70%–75%` — clears Shorts title, progress bar, Reels captions, and TikTok descriptions!)
-- **Eye-Level Focal Sweet Spot (Wellness / Recipe Lockups):** **`yPct: 35% – 41%`** (sits directly above the cutting board/subject action and clears *every* platform UI element on earth!)
+- **Bottom Clearance:** Keep above **`1400px`** (`yPct <= 73%` — clears Shorts title, progress bar, Reels captions, and TikTok descriptions!)
+- **Eye-Level Focal Sweet Spot (Wellness / Recipe Lockups):** **`yPct: 35% – 41%`** (adjust for the subject and platform controls)
 
-### Mobile-Tested Font Size Scale (`1080×1920`)
+### General Font Size Scale (`1080×1920`)
 
 | Text Role | Recommended Size (`px`) | Absolute Minimum (`px`) | Max Words / Line | Vertical Stack Gap (`yPct`) |
 | --- | --- | --- | --- | --- |
@@ -113,4 +132,4 @@ Keep all essential text strictly inside this box on a `1080×1920` canvas:
    - *Bright / Busy Footage:* Add a subtle, feather-soft 15–25% dark gradient scrim behind the text zone rather than slapping an ugly opaque black box on top.
    - *High-Retention Viral:* Either a crisp dark stroke (`4–6px`) + drop shadow OR an auto-sizing frosted glass pill (`bgEnable: true` in `AE-Text-Animator`).
 3. **Reading Speed Budget:** Viewers read ~3–4 words per second comfortably while watching visual action. Hold a 6-word educational line for **at least `2.5s – 3.5s`** (excluding fade-in/fade-out time).
-4. **Animate Per-Word, Not Whole-Block:** Use `pro-text` (`apple-word-blur`, `apple-mask-reveal`, `kinetic-word-pop`, `editorial-char-glide`) so individual words flow smoothly with real cubic-bezier curves instead of sliding the whole text layer like a PowerPoint slide.
+4. **Optional per-word animation for energetic edits.** Use `pro-text` (`apple-word-blur`, `apple-mask-reveal`, `kinetic-word-pop`, `editorial-char-glide`) so individual words flow smoothly with real cubic-bezier curves instead of sliding the whole text layer like a PowerPoint slide.

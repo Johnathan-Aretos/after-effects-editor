@@ -4,9 +4,12 @@
  * Exposes both the live Adobe After Effects bridge and the Style Pack engine.
  */
 import readline from "node:readline";
+import { relinkEdl } from "../engine/relink-edl.mjs";
+import { ANALYSIS_TOOLS, analyzeMedia } from "../engine/analysis-tools.mjs";
 import {
   listStyles,
   loadStyle,
+  describeStyle,
   loadProjectStyle,
 } from "../engine/style-loader.mjs";
 import {
@@ -24,6 +27,35 @@ const SERVER_INFO = {
 const PROTOCOL_VERSION = "2024-11-05";
 
 const TOOLS = [
+  {
+    name: "ae_relink_edl",
+    description: "Prepare a portable EDL for local footage; verify all files and create a new EDL without overwriting the reference.",
+    inputSchema: {
+      type: "object", required: ["source", "output", "mediaDir"],
+      properties: { source: { type: "string" }, output: { type: "string" },
+        mediaDir: { type: "string" }, audioDir: { type: "string" } },
+    },
+  },
+  {
+    name: "ae_list_analysis_tools",
+    description: "Discover optional open-source media analysis tools.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "ae_analyze_media",
+    description: "Analyze local media or export an EDL as OTIO. Output and step are optional except stems and otio require a new output path. Candidate detections require editorial review.",
+    inputSchema: {
+      type: "object", required: ["mode", "source"],
+      properties: {
+        mode: { type: "string", enum: Object.keys(ANALYSIS_TOOLS) },
+        source: { type: "string" },
+        output: { type: "string" },
+        step: { type: "integer", minimum: 1 },
+        neural: { type: "boolean" },
+        onsetsOnly: { type: "boolean" },
+      },
+    },
+  },
   {
     name: "ae_doctor",
     description:
@@ -154,6 +186,15 @@ const TOOLS = [
 
 async function handleToolCall(name, args = {}) {
   switch (name) {
+    case "ae_relink_edl":
+      return await relinkEdl(args.source, args.output, { mediaDir: args.mediaDir, audioDir: args.audioDir });
+
+    case "ae_list_analysis_tools":
+      return ANALYSIS_TOOLS;
+
+    case "ae_analyze_media":
+      return await analyzeMedia(args.mode, args.source, args);
+
     case "ae_doctor":
       return await checkDoctor();
 
@@ -167,12 +208,13 @@ async function handleToolCall(name, args = {}) {
 
     case "ae_get_style": {
       if (args.projectName) {
-        return await loadProjectStyle(args.projectName);
+        const project = await loadProjectStyle(args.projectName);
+        return { ...project, style: await describeStyle(project.style) };
       }
       if (!args.styleId) {
         throw new Error("Provide either styleId or projectName.");
       }
-      return await loadStyle(args.styleId);
+      return await describeStyle(await loadStyle(args.styleId));
     }
 
     case "ae_run_recipe": {

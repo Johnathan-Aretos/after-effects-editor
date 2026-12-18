@@ -158,3 +158,178 @@ test("typography-catalog.json is valid and includes all 3 font tiers and 9:16 sa
   assert.equal(catalog.safeZones.vertical_1080x1920.width, 1080);
   assert.ok(catalog.sizeBands.vertical_1080x1920.subtitleItalicOrBenefitPx.recommended[0] >= 44);
 });
+
+test("juicing preset and example use the verified AE italic and readable label holds", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { juicing } = JSON.parse(await readFile("styles/typography-catalog.json", "utf8"));
+  const edit = JSON.parse(await readFile("projects/beetroot-juice-editorial.edl.json", "utf8"));
+  const style = await loadStyle(juicing.stylePack);
+  assert.equal(juicing.openingAccent, "PlayfairDisplayItalic-SemiBoldItalic");
+  assert.equal(style.typography.bodyFont, juicing.openingAccent);
+  assert.equal(style.typography.headlineFont, juicing.primary);
+  assert.equal(edit.titles.find(t => t.name === "Accent").font, juicing.openingAccent);
+  const { enterDuration, exitDuration } = edit.style.motion;
+  for (const title of edit.titles.filter(t => t.role === "headline")) {
+    assert.equal(title.font, juicing.primary);
+    assert.ok(title.duration - enterDuration - exitDuration >= juicing.minIngredientHoldSec, title.name);
+  }
+});
+
+test("juice font kit ships intact faces and licenses including both defaults", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { createHash } = await import("node:crypto");
+  const { juicing } = JSON.parse(await readFile("styles/typography-catalog.json"));
+  const kit = JSON.parse(await readFile(juicing.fontManifest));
+  const names = new Set(kit.map(face => face.aePostScript));
+  assert.ok(names.size >= 12 && names.has(juicing.primary) && names.has(juicing.openingAccent));
+  for (const face of kit) {
+    const bytes = await readFile("assets/juice-fonts/" + face.file);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), face.sha256);
+    assert.match(await readFile("assets/juice-fonts/" + face.license, "utf8"), /SIL OPEN FONT LICENSE/i);
+  }
+});
+
+test("Premiere overlay gets a separate track and fractional edits share one cut frame", () => {
+  const xml = buildPremiereXml({
+    fps: 29.97, duration: 18, premiereOverlayPath: "/tmp/titles.mov",
+    clips: [{ file: "/tmp/source.mp4", compStart: 14.3, compDuration: 3.7 }]
+  });
+  assert.match(xml, /<start>429<\/start>\s*<end>539<\/end>/);
+  assert.match(xml, /<\/track>\s*<track>\s*<clipitem id="clipitem-overlay-1"[\s\S]*?<start>0<\/start>\s*<end>539<\/end>/);
+});
+
+test("spout cues follow the action through slips and constant-speed retimes", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const edl = JSON.parse(await readFile("projects/beetroot-juice-sync.edl.json"));
+  const style = await loadStyle("luxury-editorial-serif-sans");
+  const lint = () => validateEdlAgainstStyle(edl, style);
+  const clip = edl.clips.find(c => c.name === edl.musicSync.clipName);
+  assert.equal(lint().ok, true);
+  const span = clip.srcOut - clip.srcIn;
+  clip.srcOut += span;
+  assert.match(lint().errors.join(), /frames early/);
+  clip.srcOut -= span;
+  clip.srcIn -= 19 / edl.fps;
+  clip.srcOut -= 19 / edl.fps;
+  assert.match(lint().errors.join(), /frames late/);
+  edl.musicSync.sourceActionSec = clip.srcOut;
+  assert.match(lint().errors.join(), /Invalid musicSync/);
+  delete edl.musicSync;
+  assert.match(lint().warnings.join(), /no musicSync/);
+});
+
+test("full rhythm pass checks every cut, repeated chop and the main drop", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const edit = JSON.parse(await readFile("projects/beetroot-juice-rhythm.edl.json"));
+  const style = await loadStyle("luxury-editorial-serif-sans");
+  const lint = () => validateEdlAgainstStyle(edit, style);
+  assert.deepEqual(lint().errors, []);
+  assert.deepEqual(lint().warnings, []);
+  const { cuts, chops } = edit.musicSync;
+  assert.equal(chops.length, 8);
+  assert.equal(Object.keys(cuts).length, edit.clips.length - 1);
+  const xml = buildPremiereXml(edit);
+  assert.equal(xml.match(/Chop •/g).length, 8);
+  assert.match(xml, /DROP •/);
+  chops[2].beatSec += 0.12;
+  delete cuts[edit.clips[1].name];
+  edit.musicSync.musicDropSec -= 0.2;
+  chops.pop();
+  const errors = lint().errors.join();
+  for (const pattern of [/Chop sync/, /Transition into/, /Music drop sync/, /Missing chop cue/]) assert.match(errors, pattern);
+});
+
+
+test("style plugin discovery loads knowledge, assets, project binding and stricter rhythm validation", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const styles = await listStyles();
+  const plugin = styles.find(style => style.id === "juice-rhythm");
+  assert.ok(plugin.plugin.knowledge.endsWith("knowledge.md"));
+  const project = await loadProjectStyle("beetroot-juice");
+  assert.equal(project.baseStyleId, plugin.id);
+  const response = await handleRpcMessage({
+    jsonrpc: "2.0", id: 4, method: "tools/call",
+    params: { name: "ae_get_style", arguments: { styleId: plugin.id } },
+  });
+  assert.equal(response.result.isError, false);
+  const details = JSON.parse(response.result.content[0].text);
+  assert.match(details.knowledge, /Full music pass/);
+  assert.equal(details.assets[0].entries.length, 12);
+
+  const edit = JSON.parse(await readFile(plugin.plugin.references[0]));
+  assert.equal(edit.style.id, plugin.id);
+  assert.equal(validateEdlAgainstStyle(edit, project.style).ok, true);
+  delete edit.musicSync.cuts;
+  assert.match(validateEdlAgainstStyle(edit, project.style).errors.join(), /requires a full music rhythm pass/);
+});
+
+test("analysis discovery exposes executable modes and style-specific guidance to agents", async () => {
+  const { ANALYSIS_TOOLS } = await import("../engine/analysis-tools.mjs");
+  const { describeStyle } = await import("../engine/style-loader.mjs");
+  for (const summary of await listStyles()) {
+    const style = await describeStyle(await loadStyle(summary.id));
+    assert.ok(style.analysis.suggestedModes.includes("qc"));
+    for (const mode of style.analysis.suggestedModes) assert.ok(Object.hasOwn(ANALYSIS_TOOLS, mode));
+  }
+  const juice = await describeStyle(await loadStyle("juice-rhythm"));
+  assert.deepEqual(juice.analysis.suggestedModes, ["rhythm", "motion", "hands", "qc"]);
+  const discovered = await handleRpcMessage({
+    jsonrpc: "2.0", id: 5, method: "tools/call",
+    params: { name: "ae_list_analysis_tools", arguments: {} },
+  });
+  assert.equal(discovered.result.isError, false);
+  const payload = JSON.parse(discovered.result.content[0].text);
+  assert.deepEqual(Object.keys(payload).sort(), Object.keys(ANALYSIS_TOOLS).sort());
+});
+
+
+test("Premiere-specific slip preserves timeline extent after measured import rounding", () => {
+  const edl = { fps: 30, duration: 2, clips: [
+    { name: "Retime", file: "/tmp/source.mp4", compStart: 0, compDuration: 2, srcIn: 0.5, srcOut: 2,
+      premiereSlipFrames: -1 }
+  ] };
+  const xml = buildPremiereXml(edl);
+  assert.match(xml, /<start>0<\/start>\s*<end>60<\/end>\s*<in>19<\/in>\s*<out>79<\/out>/);
+});
+
+test("portable EDL relinking verifies media and creates a new EDL without overwriting sources", async () => {
+  const { mkdtemp, readFile, writeFile, mkdir, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join, isAbsolute } = await import("node:path");
+  const { relinkEdl } = await import("../engine/relink-edl.mjs");
+  const directory = await mkdtemp(join(tmpdir(), "ae-relink-"));
+  try {
+    const media = join(directory, "camera files");
+    const audio = join(directory, "audio files");
+    await mkdir(media);
+    await mkdir(audio);
+    await writeFile(join(media, "clip.MP4"), "fixture");
+    await writeFile(join(audio, "beat.wav"), "fixture");
+    const source = join(directory, "reference.json");
+    const target = join(directory, "local.json");
+    const reference = { clips: [{ file: "media/clip.MP4" }], audioPath: "media/beat.wav" };
+    await writeFile(source, JSON.stringify(reference));
+    await assert.rejects(relinkEdl(source, target, { mediaDir: media }), /Missing local media/);
+    const report = await relinkEdl(source, target, { mediaDir: media, audioDir: audio });
+    assert.equal(report.linked.length, 2);
+    const local = JSON.parse(await readFile(target, "utf8"));
+    assert.equal(local.clips[0].file, join(media, "clip.MP4"));
+    assert.ok(isAbsolute(local.audioPath));
+    assert.deepEqual(JSON.parse(await readFile(source, "utf8")), reference);
+    await assert.rejects(relinkEdl(source, target, { mediaDir: media, audioDir: audio }), /EEXIST/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("tracked beetroot reference media paths are relative and can be relinked", async () => {
+  const { readFile, readdir } = await import("node:fs/promises");
+  const { isAbsolute } = await import("node:path");
+  for (const filename of (await readdir("projects")).filter(name => /^beetroot-juice.*\.edl\.json$/.test(name))) {
+    const edit = JSON.parse(await readFile("projects/" + filename));
+    for (const path of [edit.audioPath, ...edit.clips.map(clip => clip.file)]) {
+      assert.ok(!isAbsolute(path), filename + ": " + path);
+      assert.match(path, /^media\/beetroot-juice\//);
+    }
+  }
+});

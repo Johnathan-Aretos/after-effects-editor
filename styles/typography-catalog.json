@@ -1,6 +1,21 @@
 {
   "version": "1.0.0",
   "description": "Machine-readable typography, pairing, safe-zone, and mobile sizing catalog for after-effects-editor AI agents and Style Packs.",
+  "juicing": {
+    "fontManifest": "assets/juice-fonts/manifest.json",
+    "stylePack": "juice-rhythm",
+    "primary": "PlusJakartaSans-Bold",
+    "openingAccent": "PlayfairDisplayItalic-SemiBoldItalic",
+    "heroPx": [80, 100],
+    "accentPx": [64, 80],
+    "ingredientPx": [60, 72],
+    "ctaPx": [56, 64],
+    "centeredTargetWidthPx": 760,
+    "minIngredientHoldSec": 1.7,
+    "enterSec": 0.28,
+    "exitSec": 0.2,
+    "offsetYPx": 12
+  },
   "safeZones": {
     "vertical_1080x1920": {
       "width": 1080,
@@ -14,9 +29,9 @@
       },
       "zones": {
         "topHook": { "yPct": [15, 20], "notes": "Clean upper zone above subject; check YouTube Shorts search bar." },
-        "eyeLevelSweetSpot": { "yPct": [35, 41], "notes": "Best universal zone for wellness/recipe Bold+Italic lockups — clears all TikTok/Reels/Shorts UI." },
+        "eyeLevelSweetSpot": { "yPct": [35, 41], "notes": "Starting point for recipe titles. Check the footage and platform preview." },
         "outroAboveSubject": { "yPct": [25, 31], "notes": "Clean CTA zone above pouring glass / hero product." },
-        "lowerThirdSafe": { "yPct": [68, 74], "notes": "Lowest safe zone before Shorts/Reels captions overlap." }
+        "lowerThirdSafe": { "yPct": [68, 70], "notes": "Lowest safe zone before Shorts/Reels captions overlap." }
       }
     },
     "widescreen_1920x1080": {
@@ -48,7 +63,7 @@
       { "family": "Plus Jakarta Sans", "postscript": ["PlusJakartaSans-Bold", "PlusJakartaSans-Italic", "PlusJakartaSans-Medium"], "license": "SIL OFL", "install": "brew install --cask font-plus-jakarta-sans", "installedLocally": true, "bestFor": ["saas-clean", "wellness", "modern-ui"] },
       { "family": "Inter", "postscript": ["Inter-Regular", "Inter-Medium", "Inter-SemiBold", "Inter-Bold"], "license": "SIL OFL", "install": "brew install --cask font-inter", "installedLocally": true, "bestFor": ["apple-asmr", "saas-ui", "micro-kickers"] },
       { "family": "DM Sans", "postscript": ["DMSans-Regular", "DMSans-Medium", "DMSans-Bold"], "license": "SIL OFL", "install": "brew install --cask font-dm-sans", "installedLocally": true, "bestFor": ["recipe-minimal", "clean-labels"] },
-      { "family": "Playfair Display", "postscript": ["PlayfairDisplay-Bold", "PlayfairDisplay-Italic"], "license": "SIL OFL", "install": "brew install --cask font-playfair-display", "installedLocally": true, "bestFor": ["luxury-hook", "documentary", "slow-living"] },
+      { "family": "Playfair Display", "postscript": ["PlayfairDisplay-Bold", "PlayfairDisplay-Italic", "PlayfairDisplayItalic-SemiBoldItalic"], "license": "SIL OFL", "install": "brew install --cask font-playfair-display", "installedLocally": true, "bestFor": ["luxury-hook", "documentary", "slow-living"] },
       { "family": "Lora", "postscript": ["Lora-Regular", "Lora-MediumItalic", "Lora-Bold"], "license": "SIL OFL", "install": "brew install --cask font-lora", "installedLocally": true, "bestFor": ["editorial-doc", "youtube-essay"] },
       { "family": "Bebas Neue", "postscript": ["BebasNeue-Regular"], "license": "SIL OFL", "install": "brew install --cask font-bebas-neue", "installedLocally": true, "bestFor": ["condensed-titles", "cooking-headers"] },
       { "family": "Anton", "postscript": ["Anton-Regular"], "license": "SIL OFL", "install": "brew install --cask font-anton", "installedLocally": true, "bestFor": ["viral-hooks", "poster-impact"] },

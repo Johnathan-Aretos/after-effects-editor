@@ -34,6 +34,41 @@ An AI-powered **Adobe After Effects editing engine** combining:
 
 ---
 
+## Style plugins
+
+Style plugins bundle visual settings, editing knowledge, validation requirements, fonts and worked examples. The first plugin, `juice-rhythm`, captures the Beetroot Rhythm v3 workflow.
+
+```bash
+node bin/ae-edit.mjs styles
+node bin/ae-edit.mjs style-show juice-rhythm
+node bin/ae-edit.mjs project-show beetroot-juice
+node bin/ae-edit.mjs lint-edl projects/beetroot-juice-rhythm.edl.json --style juice-rhythm
+# Optional audio analysis (uv and FFmpeg required)
+node bin/ae-edit.mjs analyze-rhythm /path/to/music.wav --neural
+node bin/ae-edit.mjs recipe title-card --style juice-rhythm
+```
+
+The agent can also call `ae_list_styles` and `ae_get_style` through MCP. The style details include the selected plugin's playbook and asset inventory. See [style plugin authoring and private asset guidance](styles/plugins/README.md).
+
+## Media analysis
+
+Use `node bin/ae-edit.mjs analysis-tools` or MCP `ae_list_analysis_tools` to discover local open-source media tools. The [media analysis playbook](docs/media-analysis.md) explains commands, compatible editing styles, and the Beetroot trial. All tools are optional and use isolated Python environments via uv.
+
+## Portable media and the Juice Rhythm example
+
+The repository includes editorial decisions, typography assets, style knowledge and analysis tools. Original camera files, music rights, private purchased assets, Adobe projects and rendered media stay in the local project folder. The Beetroot reference EDLs use relative media references under `projects/media/beetroot-juice/`.
+
+On another machine, copy the project media folder, including `beetroot_music.wav`, and relink before rendering:
+
+```bash
+mkdir -p .ae-index
+node bin/ae-edit.mjs relink-edl projects/beetroot-juice-sound-design.edl.json .ae-index/juice-local.edl.json --media-dir "/path/to/Media"
+node bin/ae-edit.mjs lint-edl .ae-index/juice-local.edl.json --style juice-rhythm
+node bin/ae-edit.mjs run build-montage @.ae-index/juice-local.edl.json
+```
+
+Use `--audio-dir` if the original music is in a separate folder. MCP clients can call `ae_relink_edl` with the same paths. The relinker verifies every file and creates a new edit document. Install the bundled SIL OFL fonts from `assets/juice-fonts` when needed, and confirm Adobe's font names. See [media analysis](docs/media-analysis.md) and the [Juice Rhythm playbook](styles/plugins/juice-rhythm/knowledge.md) for rebuilding the music and Foley mix and exporting to Premiere.
+
 ## Starter Style Packs
 
 | Style ID | Format | Vibe | Default Ease |
@@ -61,7 +96,7 @@ Add this entry to your MCP client config (Antigravity, Claude Code, Cursor, Code
   "mcpServers": {
     "after-effects-editor": {
       "command": "node",
-      "args": ["/Users/johnathanaretos/Development/after-effects-editor/bin/ae-mcp.mjs"]
+      "args": ["/absolute/path/to/after-effects-editor/bin/ae-mcp.mjs"]
     },
     "premiere-pro": {
       "command": "premiere-pro-mcp"

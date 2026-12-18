@@ -20,8 +20,8 @@
   },
   "typography": {
     "headlineFont": "PlusJakartaSans-Bold",
-    "bodyFont": "PlayfairDisplayItalic-SemiBold",
-    "captionFont": "PlayfairDisplayItalic-SemiBold",
+    "bodyFont": "PlayfairDisplayItalic-SemiBoldItalic",
+    "captionFont": "PlusJakartaSans-Bold",
     "headlineSize": 62,
     "subtitleSize": 50,
     "captionSize": 48,
@@ -74,11 +74,11 @@
     "mustPreserve": [
       "Pair Plus Jakarta Sans Bold with Playfair Display SemiBold Italic (never Thin/Regular serif) for mobile compression survival.",
       "Protect white typography with a soft feathered scrim (~20-24%) + gentle drop shadow instead of opaque boxes.",
-      "Place all primary lockups in the 34-41% eye-level safe zone and outro CTAs in 25-31% above the hero glass."
+      "Start titles at 35–41% and CTAs at 25–31%. Move within the safe box to clear hands, logos and the glass."
     ],
     "neverDo": [
       "Never use neon strokes, opaque pill boxes, or bouncy cartoon pop-ins.",
-      "Never use Playfair Italic below 44px on 1080x1920 vertical video."
+      "Never use Playfair Italic below 48px on 1080x1920 vertical video."
     ],
     "speedLimits": {
       "minSpeedX": 0.9,

@@ -1,0 +1,125 @@
+{
+  "id": "juice-rhythm",
+  "name": "Juice Rhythm — Editorial ASMR",
+  "version": "1.0.0",
+  "description": "Premium recipe and juicing shorts with mobile editorial type, measured chopping and transition beats, and the spout release on the main music drop.",
+  "vibe": [
+    "luxury",
+    "editorial",
+    "tactile",
+    "warm",
+    "high-craft"
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97,
+    "safeMarginPct": 9
+  },
+  "palette": {
+    "background": "#12100F",
+    "surface": "#1F1B19",
+    "primary": "#FAF6F0",
+    "accent": "#F3E5D8",
+    "text": "#FAF6F0",
+    "textMuted": "#EFE6DC"
+  },
+  "typography": {
+    "headlineFont": "PlusJakartaSans-Bold",
+    "bodyFont": "PlayfairDisplayItalic-SemiBoldItalic",
+    "captionFont": "PlusJakartaSans-Bold",
+    "headlineSize": 68,
+    "subtitleSize": 64,
+    "captionSize": 48,
+    "tracking": 0,
+    "allCapsHeadlines": false
+  },
+  "motion": {
+    "defaultEase": "smooth",
+    "defaultPreset": "apple-mask-reveal",
+    "enterDuration": 0.28,
+    "exitDuration": 0.2,
+    "staggerFrames": 3,
+    "offsetY": 12,
+    "offsetX": 0,
+    "overshoot": false,
+    "motionBlur": true,
+    "textRevealUnit": "words"
+  },
+  "pacing": {
+    "patternInterruptSeconds": 2.8,
+    "holdSeconds": 2.8,
+    "transitionFrames": 6,
+    "notes": "Magazine-grade pairing: crisp geometric sans-serif title + warm Playfair SemiBold Italic benefit line, protected by an invisible 22% feathered scrim so white text pops cleanly over bright highlights."
+  },
+  "captions": {
+    "yPositionPct": 38,
+    "maxWordsPerChunk": 6,
+    "backgroundPill": false,
+    "pillPadding": 12,
+    "pillColor": "#12100F",
+    "strokeWidth": 0,
+    "strokeColor": "#000000",
+    "dropShadow": true,
+    "popScale": 100
+  },
+  "lowerThird": {
+    "anchor": "bottom-center",
+    "accentBarWidth": 0,
+    "paddingX": 20,
+    "paddingY": 12,
+    "cornerRadius": 0,
+    "surfaceOpacity": 0
+  },
+  "effects": {
+    "dropShadow": true,
+    "subtleGlow": false,
+    "filmGrain": false
+  },
+  "boundaries": {
+    "mustPreserve": [
+      "Pair Plus Jakarta Sans Bold with Playfair Display SemiBold Italic (never Thin/Regular serif) for mobile compression survival.",
+      "Protect white typography with a soft feathered scrim (~20-24%) + gentle drop shadow instead of opaque boxes.",
+      "Start titles at 35–41% and CTAs at 25–31%. Move within the safe box to clear hands, logos and the glass."
+    ],
+    "neverDo": [
+      "Never use neon strokes, opaque pill boxes, or bouncy cartoon pop-ins.",
+      "Never use Playfair Italic below 48px on 1080x1920 vertical video."
+    ],
+    "speedLimits": {
+      "minSpeedX": 0.9,
+      "maxSpeedX": 12.0,
+      "prepTargetSpeedX": [
+        3.0,
+        6.5
+      ],
+      "heroMaxSpeedX": 3.0
+    },
+    "framing": {
+      "preserveSourceAspect": true,
+      "maxScaleZoomPct": 105,
+      "respectRotationMetadata": true
+    }
+  },
+  "musicSync": {
+    "mode": "beat-driven",
+    "requireFullRhythmPass": true
+  },
+  "plugin": {
+    "knowledge": "styles/plugins/juice-rhythm/knowledge.md",
+    "references": [
+      "projects/beetroot-juice-rhythm.edl.json",
+      "projects/beetroot-juice-sound-design.edl.json"
+    ],
+    "assetManifests": [
+      "assets/juice-fonts/manifest.json"
+    ],
+    "optionalLocalAssets": "assets/private/juice-rhythm/manifest.json"
+  },
+  "analysisModes": [
+    "rhythm",
+    "motion",
+    "hands",
+    "qc"
+  ]
+}

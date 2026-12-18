@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { ANALYSIS_TOOLS, analyzeMedia } from "../engine/analysis-tools.mjs";
 import {
   listStyles,
   loadStyle,
+  describeStyle,
   loadProjectStyle,
   validateEdlAgainstStyle,
 } from "../engine/style-loader.mjs";
@@ -15,6 +17,7 @@ import {
 import { RECIPES, compileRecipe } from "../engine/recipe-compiler.mjs";
 import { exportPremiereXmlFromFile } from "../engine/premiere-xml.mjs";
 import { callPremiereTool } from "../engine/premiere-bridge.mjs";
+import { relinkEdl } from "../engine/relink-edl.mjs";
 import { indexVideoClip } from "../engine/media-indexer.mjs";
 
 async function parseJsonArg(raw) {
@@ -65,7 +68,12 @@ Usage:
   ae-edit premiere-xml <edl.json> <out.xml>         Export an EDL to Premiere Pro FCP7 XML sequence
   ae-edit premiere-doctor                           Verify live Premiere Pro CEP bridge connection
   ae-edit premiere-call <toolName> ['{...}']        Call any premiere-pro-mcp tool live against Premiere Pro
+  ae-edit relink-edl <reference.json> <out.json> --media-dir <folder> [--audio-dir <folder>]
+                                                    Prepare a portable reference using local footage
   ae-edit lint-edl <edl.json> --style <id>          Validate an EDL against a Style Pack's boundaries & music-sync rules
+  ae-edit analysis-tools                             List available analysis tools
+  ae-edit analyze <mode> <file> [--output <path>] [--step <frames>]
+  ae-edit analyze-rhythm <audio|video> [--neural|--onsets-only]  Suggest beats and audio transients (requires uv and ffmpeg)
   ae-edit index-clip <video.mp4> [outDir]           Build a dense 2-second visual contact sheet + timestamp map before cutting
   ae-edit review-notes [compName]                   Read all AE Timeline/Layer Markers (editor comments) + active source timecodes
 `);
@@ -103,14 +111,14 @@ async function main() {
     case "style-show": {
       if (!rest[0]) throw new Error("Usage: ae-edit style-show <styleId|path.json>");
       const style = await loadStyle(rest[0]);
-      console.log(JSON.stringify(style, null, 2));
+      console.log(JSON.stringify(await describeStyle(style), null, 2));
       return;
     }
 
     case "project-show": {
       if (!rest[0]) throw new Error("Usage: ae-edit project-show <projectName|path.json>");
       const proj = await loadProjectStyle(rest[0]);
-      console.log(JSON.stringify(proj, null, 2));
+      console.log(JSON.stringify({ ...proj, style: await describeStyle(proj.style) }, null, 2));
       return;
     }
 
@@ -217,6 +225,19 @@ async function main() {
       return;
     }
 
+    case "relink-edl": {
+      const { flags, positional } = parseFlags(rest);
+      if (positional.length !== 2 || typeof flags["media-dir"] !== "string" ||
+          (flags["audio-dir"] !== undefined && typeof flags["audio-dir"] !== "string")) {
+        throw new Error("Usage: ae-edit relink-edl <reference.json> <out.json> --media-dir <folder> [--audio-dir <folder>]");
+      }
+      const result = await relinkEdl(positional[0], positional[1], {
+        mediaDir: flags["media-dir"], audioDir: flags["audio-dir"],
+      });
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+
     case "lint-edl": {
       const { flags, positional } = parseFlags(rest);
       const edlPath = positional[0];
@@ -228,6 +249,25 @@ async function main() {
       const report = validateEdlAgainstStyle(edl, style);
       console.log(JSON.stringify(report, null, 2));
       if (!report.ok) process.exitCode = 1;
+      return;
+    }
+
+    case "analysis-tools":
+      console.log(JSON.stringify(ANALYSIS_TOOLS, null, 2));
+      return;
+
+    case "analyze-rhythm":
+    case "analyze": {
+      const { flags, positional } = parseFlags(rest);
+      const [mode, source] = cmd === "analyze-rhythm" ? ["rhythm", ...positional] : positional;
+      if (!source || positional.length !== (cmd === "analyze-rhythm" ? 1 : 2)) {
+        throw new Error("Usage: ae-edit analyze <mode> <file> [--output <path>] [--step <frames>]");
+      }
+      const result = await analyzeMedia(mode, source, {
+        output: flags.output, step: flags.step === undefined ? undefined : Number(flags.step),
+        neural: flags.neural === true, onsetsOnly: flags["onsets-only"] === true,
+      });
+      console.log(JSON.stringify(result, null, 2));
       return;
     }
 

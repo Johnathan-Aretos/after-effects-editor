@@ -1,0 +1,365 @@
+{
+  "compName": "Beetroot & Ginger - Rhythm v3",
+  "width": 1080,
+  "height": 1920,
+  "fps": 29.97,
+  "duration": 44.38,
+  "mediaFolder": "01_BeetrootJuice_Footage",
+  "audioPath": "media/beetroot-juice/beetroot_music.wav",
+  "musicLevelDb": -9,
+  "audioFadeOutSeconds": 1.5,
+  "colorGrade": true,
+  "editorialScrim": true,
+  "scrimTopPct": 0.15,
+  "scrimBottomPct": 0.46,
+  "scrimOpacity": 22,
+  "style": {
+    "id": "juice-rhythm",
+    "palette": {
+      "background": "#12100F",
+      "surface": "#1F1B19",
+      "primary": "#FAF6F0",
+      "accent": "#F3E5D8",
+      "text": "#FAF6F0",
+      "textMuted": "#EFE6DC"
+    },
+    "typography": {
+      "headlineFont": "PlusJakartaSans-Bold",
+      "bodyFont": "PlayfairDisplayItalic-SemiBoldItalic",
+      "headlineSize": 68,
+      "subtitleSize": 64,
+      "tracking": 0
+    },
+    "motion": {
+      "enterDuration": 0.28,
+      "exitDuration": 0.2,
+      "offsetY": 12,
+      "motionBlur": true
+    }
+  },
+  "clips": [
+    {
+      "name": "01_HOOK_CrimsonStream_1x",
+      "file": "media/beetroot-juice/P1180284.MP4",
+      "srcIn": 12.5,
+      "srcOut": 14.835666666666667,
+      "compStart": 0,
+      "compDuration": 2.335666666666667,
+      "mute": false,
+      "audioLevelDb": -1,
+      "scaleZoom": [
+        100,
+        103
+      ]
+    },
+    {
+      "name": "02_Beetroot_Peel_Action",
+      "file": "media/beetroot-juice/P1180274.MP4",
+      "srcIn": 12,
+      "srcOut": 27,
+      "compStart": 2.335666666666667,
+      "compDuration": 3.7037000000000004,
+      "mute": true
+    },
+    {
+      "name": "03_ASMR_Beetroot_Halve_1x",
+      "file": "media/beetroot-juice/P1180276.MP4",
+      "srcIn": 8.4084,
+      "srcOut": 11.544866666666667,
+      "compStart": 6.039366666666667,
+      "compDuration": 3.1364666666666667,
+      "mute": false,
+      "audioLevelDb": -1
+    },
+    {
+      "name": "04_Carrot_Peel_Ribbons",
+      "file": "media/beetroot-juice/P1180277.MP4",
+      "srcIn": 10,
+      "srcOut": 21,
+      "compStart": 9.175833333333333,
+      "compDuration": 2.2689333333333335,
+      "mute": true
+    },
+    {
+      "name": "05_ASMR_Carrot_Coins_1x",
+      "file": "media/beetroot-juice/P1180277.MP4",
+      "srcIn": 45.47876666666667,
+      "srcOut": 48.71533333333334,
+      "compStart": 11.444766666666668,
+      "compDuration": 2.8695333333333335,
+      "mute": false,
+      "audioLevelDb": -1
+    },
+    {
+      "name": "06_ASMR_Apple_Wedges_1x",
+      "file": "media/beetroot-juice/P1180278.MP4",
+      "srcIn": 7.540866666666667,
+      "srcOut": 11.544866666666667,
+      "compStart": 14.314300000000001,
+      "compDuration": 4.0040000000000004,
+      "mute": false,
+      "audioLevelDb": -1
+    },
+    {
+      "name": "07_Cucumber_Peel_Ribbons",
+      "file": "media/beetroot-juice/P1180279.MP4",
+      "srcIn": 16.5,
+      "srcOut": 26.5,
+      "compStart": 18.3183,
+      "compDuration": 1.7017000000000002,
+      "mute": true
+    },
+    {
+      "name": "08_ASMR_Cucumber_Coins_1x",
+      "file": "media/beetroot-juice/P1180279.MP4",
+      "srcIn": 36.46976666666667,
+      "srcOut": 39.05234666666667,
+      "compStart": 20.020000000000003,
+      "compDuration": 2.8695333333333335,
+      "mute": false,
+      "audioLevelDb": -1
+    },
+    {
+      "name": "09_ASMR_Ginger_Slice_1x",
+      "file": "media/beetroot-juice/P1180280.MP4",
+      "srcIn": 6.039366666666667,
+      "srcOut": 8.908900000000001,
+      "compStart": 22.889533333333336,
+      "compDuration": 2.8695333333333335,
+      "mute": false,
+      "audioLevelDb": -1
+    },
+    {
+      "name": "10_Hopper_Beetroot",
+      "file": "media/beetroot-juice/P1180281.MP4",
+      "srcIn": 12,
+      "srcOut": 22,
+      "compStart": 25.75906666666667,
+      "compDuration": 1.7017000000000002,
+      "mute": true
+    },
+    {
+      "name": "11_Hopper_Apple",
+      "file": "media/beetroot-juice/P1180281.MP4",
+      "srcIn": 39,
+      "srcOut": 46,
+      "compStart": 27.460766666666668,
+      "compDuration": 1.7017000000000002,
+      "mute": true
+    },
+    {
+      "name": "12_Hopper_Greens_LidClose",
+      "file": "media/beetroot-juice/P1180281.MP4",
+      "srcIn": 60,
+      "srcOut": 74,
+      "compStart": 29.16246666666667,
+      "compDuration": 2.3023000000000002,
+      "mute": true
+    },
+    {
+      "name": "13_ColdPress_ColorfulStart",
+      "file": "media/beetroot-juice/P1180282.MP4",
+      "srcIn": 0.5,
+      "srcOut": 16,
+      "compStart": 31.46476666666667,
+      "compDuration": 2.2689333333333335,
+      "mute": true
+    },
+    {
+      "name": "14_ColdPress_CrimsonRise",
+      "file": "media/beetroot-juice/P1180282.MP4",
+      "srcIn": 24,
+      "srcOut": 46,
+      "compStart": 33.733700000000006,
+      "compDuration": 2.3023000000000002,
+      "mute": true,
+      "scaleZoom": [
+        100,
+        103
+      ]
+    },
+    {
+      "name": "15_DROP_SpoutGush_1x",
+      "file": "media/beetroot-juice/P1180283.MP4",
+      "srcIn": 5.171833333333334,
+      "srcOut": 9.743066666666667,
+      "compStart": 36.036,
+      "compDuration": 4.571233333333334,
+      "mute": false,
+      "audioLevelDb": 0,
+      "scaleZoom": [
+        100,
+        104
+      ]
+    },
+    {
+      "name": "16_OUTRO_FullGlassPour",
+      "file": "media/beetroot-juice/P1180284.MP4",
+      "srcIn": 7.4,
+      "srcOut": 18.2,
+      "compStart": 40.60723333333333,
+      "compDuration": 3.7704333333333335,
+      "mute": true,
+      "scaleZoom": [
+        100,
+        103
+      ],
+      "fadeOut": 0.5
+    }
+  ],
+  "titles": [
+    {
+      "name": "Recipe",
+      "text": "Beetroot",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 0,
+      "duration": 2.28,
+      "yPct": 36,
+      "fontSize": 98
+    },
+    {
+      "name": "Accent",
+      "text": "& ginger",
+      "role": "label",
+      "font": "PlayfairDisplayItalic-SemiBoldItalic",
+      "color": "#FAF6F0",
+      "startTime": 0.12,
+      "duration": 2.1599999999999997,
+      "yPct": 40.6,
+      "fontSize": 76
+    },
+    {
+      "name": "Beet",
+      "text": "1 beetroot",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 2.400666666666667,
+      "duration": 3,
+      "yPct": 30,
+      "fontSize": 68
+    },
+    {
+      "name": "Carrot",
+      "text": "1 carrot",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 9.240833333333333,
+      "duration": 2.2,
+      "yPct": 30,
+      "fontSize": 68
+    },
+    {
+      "name": "Apple",
+      "text": "1 apple",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 14.3793,
+      "duration": 2.9,
+      "yPct": 30,
+      "fontSize": 68
+    },
+    {
+      "name": "Cucumber",
+      "text": "1 cucumber",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 18.383300000000002,
+      "duration": 2.25,
+      "yPct": 30,
+      "fontSize": 68
+    },
+    {
+      "name": "Ginger",
+      "text": "Fresh ginger",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 22.954533333333337,
+      "duration": 2.6,
+      "yPct": 30,
+      "fontSize": 68
+    },
+    {
+      "name": "CTA",
+      "text": "Save this recipe",
+      "role": "headline",
+      "font": "PlusJakartaSans-Bold",
+      "color": "#FAF6F0",
+      "startTime": 41.15,
+      "duration": 3,
+      "yPct": 19.5,
+      "fontSize": 62
+    }
+  ],
+  "musicSync": {
+    "clipName": "15_DROP_SpoutGush_1x",
+    "action": "First juice visible under the opening valve",
+    "sourceActionSec": 5.772433333333334,
+    "musicDropSec": 36.62,
+    "cuts": {
+      "02_Beetroot_Peel_Action": 2.324,
+      "03_ASMR_Beetroot_Halve_1x": 6.039,
+      "04_Carrot_Peel_Ribbons": 9.174,
+      "05_ASMR_Carrot_Coins_1x": 11.459,
+      "06_ASMR_Apple_Wedges_1x": 14.319,
+      "07_Cucumber_Peel_Ribbons": 18.324,
+      "08_ASMR_Cucumber_Coins_1x": 20.034,
+      "09_ASMR_Ginger_Slice_1x": 22.899,
+      "10_Hopper_Beetroot": 25.744,
+      "11_Hopper_Apple": 27.469,
+      "12_Hopper_Greens_LidClose": 29.174,
+      "13_ColdPress_ColorfulStart": 31.464,
+      "14_ColdPress_CrimsonRise": 33.749,
+      "15_DROP_SpoutGush_1x": 36.029,
+      "16_OUTRO_FullGlassPour": 40.604
+    },
+    "chops": [
+      {
+        "clipName": "03_ASMR_Beetroot_Halve_1x",
+        "sourceActionSec": 10.974,
+        "beatSec": 8.619
+      },
+      {
+        "clipName": "05_ASMR_Carrot_Coins_1x",
+        "sourceActionSec": 47.104,
+        "beatSec": 12.889
+      },
+      {
+        "clipName": "05_ASMR_Carrot_Coins_1x",
+        "sourceActionSec": 48.069,
+        "beatSec": 13.744
+      },
+      {
+        "clipName": "06_ASMR_Apple_Wedges_1x",
+        "sourceActionSec": 9.819,
+        "beatSec": 16.609
+      },
+      {
+        "clipName": "08_ASMR_Cucumber_Coins_1x",
+        "sourceActionSec": 36.989,
+        "beatSec": 20.605
+      },
+      {
+        "clipName": "08_ASMR_Cucumber_Coins_1x",
+        "sourceActionSec": 37.794,
+        "beatSec": 21.462
+      },
+      {
+        "clipName": "08_ASMR_Cucumber_Coins_1x",
+        "sourceActionSec": 38.514,
+        "beatSec": 22.319
+      },
+      {
+        "clipName": "09_ASMR_Ginger_Slice_1x",
+        "sourceActionSec": 6.604,
+        "beatSec": 23.459
+      }
+    ]
+  }
+}

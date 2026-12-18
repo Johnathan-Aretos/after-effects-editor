@@ -1,0 +1,110 @@
+[
+  {
+    "family": "Plus Jakarta Sans",
+    "aePostScript": "PlusJakartaSans-Bold",
+    "role": "Default ingredient names, quantities and CTAs",
+    "file": "plusjakartasans/PlusJakartaSans[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/plusjakartasans",
+    "license": "plusjakartasans/OFL.txt",
+    "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8"
+  },
+  {
+    "family": "Playfair Display",
+    "aePostScript": "PlayfairDisplayItalic-SemiBoldItalic",
+    "role": "Default opening accent",
+    "file": "playfairdisplay/PlayfairDisplay-Italic[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay",
+    "license": "playfairdisplay/OFL.txt",
+    "sha256": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b"
+  },
+  {
+    "family": "Manrope",
+    "aePostScript": "Manrope-Bold",
+    "role": "Clean instruction lines",
+    "file": "manrope/Manrope[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/manrope",
+    "license": "manrope/OFL.txt",
+    "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+  },
+  {
+    "family": "Outfit",
+    "aePostScript": "Outfit-Bold",
+    "role": "Friendly fruit labels",
+    "file": "outfit/Outfit[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/outfit",
+    "license": "outfit/OFL.txt",
+    "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade"
+  },
+  {
+    "family": "Figtree",
+    "aePostScript": "Figtree-Bold",
+    "role": "Conversational recipe steps",
+    "file": "figtree/Figtree[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/figtree",
+    "license": "figtree/OFL.txt",
+    "sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714"
+  },
+  {
+    "family": "Onest",
+    "aePostScript": "Onest-Bold",
+    "role": "Compact measurements",
+    "file": "onest/Onest[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/onest",
+    "license": "onest/OFL.txt",
+    "sha256": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31"
+  },
+  {
+    "family": "Urbanist",
+    "aePostScript": "UrbanistRoman-Bold",
+    "role": "Minimal wellness titles",
+    "file": "urbanist/Urbanist[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/urbanist",
+    "license": "urbanist/OFL.txt",
+    "sha256": "748362d51eb276840e9f0023cd2d98299bf709a95fb3a5ae4ffcb624c638ebb9"
+  },
+  {
+    "family": "Poppins",
+    "aePostScript": "Poppins-Bold",
+    "role": "Bold short hooks",
+    "file": "poppins/Poppins-Bold.ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/poppins",
+    "license": "poppins/OFL.txt",
+    "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+  },
+  {
+    "family": "Bricolage Grotesque",
+    "aePostScript": "BricolageGrotesque-Bold",
+    "role": "Playful seasonal titles",
+    "file": "bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque",
+    "license": "bricolagegrotesque/OFL.txt",
+    "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682"
+  },
+  {
+    "family": "Bitter",
+    "aePostScript": "BitterItalic-SemiBoldItalic",
+    "role": "Sturdy rustic accent",
+    "file": "bitter/Bitter-Italic[wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/bitter",
+    "license": "bitter/OFL.txt",
+    "sha256": "5e6e0af503171c9d7b4be7a22c16f474d7a638cf83a80051d825bcc58d664bc3"
+  },
+  {
+    "family": "Literata",
+    "aePostScript": "LiterataItalic-SemiBoldItalic",
+    "role": "Quiet editorial accent",
+    "file": "literata/Literata-Italic[opsz,wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/literata",
+    "license": "literata/OFL.txt",
+    "sha256": "d483dfaeba9cbf4ce71d32a52ee65df82f7e35b15fff8d1011cdb242d1fcd465"
+  },
+  {
+    "family": "Fraunces",
+    "aePostScript": "Fraunces-SemiBoldItalic",
+    "role": "Expressive opening accent",
+    "file": "fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+    "source": "https://github.com/google/fonts/tree/main/ofl/fraunces",
+    "license": "fraunces/OFL.txt",
+    "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01"
+  }
+]

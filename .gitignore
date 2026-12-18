@@ -5,3 +5,9 @@ node_modules/
 *.prproj
 projects/*-premiere*.xml
 .ae-index/
+# Local purchased and licensed editing assets
+assets/private/
+
+# Local media used to resolve the portable reference EDLs
+projects/media/
+__pycache__/

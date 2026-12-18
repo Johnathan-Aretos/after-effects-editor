@@ -1,12 +1,13 @@
 {
   "projectName": "beetroot-juice",
-  "style": "recipe-reel-clean",
-  "mediaDir": "/Users/johnathanaretos/Downloads/BeetrootJuice",
-  "referenceEdit": "/Users/johnathanaretos/Downloads/BeetrootJuice/P1180284.mov",
+  "style": "juice-rhythm",
+  "mediaDir": "media/beetroot-juice",
+  "referenceEdit": "media/beetroot-juice/P1180284.mov",
   "overrides": {
     "palette": {
       "accent": "#A61C3C"
     }
   },
-  "notes": "Fresh Beetroot Blend vertical recipe reel (1080x1920 @ 29.97fps, ~44.4s) built in After Effects 2026."
+  "notes": "Fresh Beetroot Blend vertical recipe reel (1080x1920 @ 29.97fps, ~44.4s) built in After Effects 2026.",
+  "referenceEdl": "projects/beetroot-juice-sound-design.edl.json"
 }

@@ -88,13 +88,14 @@ export function buildPremiereXml(edl) {
     return fileIds.get(filePath);
   };
 
-  const videoItemsXml = (edl.clips || [])
+  const videoTrack = (clips, prefix) => clips
     .map((clip, idx) => {
       const fMeta = getFileMeta(clip.file, true);
       const baseFillScale =
         Math.round(Math.max(width / fMeta.width, height / fMeta.height) * 10000) / 100;
       const startF = toFrames(clip.compStart || 0);
-      const durF = Math.max(1, toFrames(clip.compDuration || 2.0));
+      // Round shared cut boundaries once to avoid a frame of overlap or black.
+      const durF = Math.max(1, toFrames((clip.compStart || 0) + (clip.compDuration || 2.0)) - startF);
       const endF = startF + durF;
       const srcInF = toFrames(clip.srcIn || 0);
       const srcOutF = Math.min(
@@ -108,7 +109,12 @@ export function buildPremiereXml(edl) {
       // In FCP7 XML (xmeml v4), Premiere multiplies clipitem <in>/<out> by speedFactor!
       // Therefore <in> and <out> must be in retimed timeline frames (out - in === durF).
       const hasSpeedChange = Math.abs(speedPct - 100) > 1;
-      const clipInF = hasSpeedChange ? Math.round(srcInF / speedFactor) : srcInF;
+      // Optional importer compensation measured against the actual Premiere timeline.
+      // Express it in retimed XML frames; the source EDL timing remains authoritative.
+      const sourceSlip = clip.premiereSlipFrames ?? 0;
+      if (!Number.isInteger(sourceSlip)) throw new Error(`Invalid Premiere slip for "${clip.name}"`);
+      const clipInF = (hasSpeedChange ? Math.round(srcInF / speedFactor) : srcInF) + sourceSlip;
+      if (clipInF < 0) throw new Error(`Premiere slip precedes source start for "${clip.name}"`);
       const clipOutF = clipInF + durF;
       const clipDurationF = hasSpeedChange
         ? Math.max(clipOutF, Math.round(fMeta.durationFrames / speedFactor))
@@ -202,7 +208,7 @@ export function buildPremiereXml(edl) {
           : "";
 
       return `
-          <clipitem id="clipitem-v-${idx + 1}">
+          <clipitem id="clipitem-${prefix}-${idx + 1}">
             <name>${escapeXml(clip.name || fMeta.name)}</name>
             <enabled>TRUE</enabled>
             <duration>${clipDurationF}</duration>
@@ -219,15 +225,33 @@ export function buildPremiereXml(edl) {
     })
     .join("\n");
 
+  const videoItemsXml = videoTrack(edl.clips || [], "v");
+  const overlay = edl.premiereOverlayPath
+    ? `<track>${videoTrack([{
+        name: "Animated titles",
+        file: edl.premiereOverlayPath,
+        compDuration: totalFrames / fps,
+      }], "overlay")}</track>`
+    : "";
+
   // Markers for all titles / ingredient callouts so they show up right on the Premiere timeline!
-  const markersXml = (edl.titles || [])
+  const sync = edl.musicSync;
+  const markersXml = [
+    ...(edl.titles || []),
+    ...(sync?.chops || []).map(hit => ({
+      text: "Chop • " + hit.clipName, startTime: hit.beatSec, duration: 1 / fps, role: "sync"
+    })),
+    ...(Number.isFinite(sync?.musicDropSec) ? [{
+      text: "DROP • " + sync.action, startTime: sync.musicDropSec, duration: 1 / fps, role: "sync"
+    }] : []),
+  ]
     .map((t) => {
       const inF = toFrames(t.startTime || 0);
       const outF = toFrames((t.startTime || 0) + (t.duration || 2.5));
       return `
       <marker>
         <name>${escapeXml(t.text.replace(/\n/g, " "))}</name>
-        <comment>${escapeXml(`Role: ${t.role || "label"} | yPct: ${t.yPct ?? 74}%`)}</comment>
+        <comment>${escapeXml(t.role === "sync" ? `Music cue at ${t.startTime}s` : `Role: ${t.role || "label"} | yPct: ${t.yPct ?? 74}%`)}</comment>
         <in>${inF}</in>
         <out>${outF}</out>
       </marker>`;
@@ -311,7 +335,7 @@ export function buildPremiereXml(edl) {
           </samplecharacteristics>
         </format>
         <track>${videoItemsXml}
-        </track>
+        </track>${overlay}
       </video>
       <audio>
         <numOutputChannels>2</numOutputChannels>
